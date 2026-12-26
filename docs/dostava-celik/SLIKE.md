@@ -1,0 +1,7 @@
+# Naslovna ilustracija za dostavu
+
+Ugrađeni ImageGen je 21. decembra 2026. generisao [naslovnu ilustraciju](../../web/public/dostava/paket.png) za lokalni prikaz. Pre objave potvrditi izbor sa klijentom ili kroz panel postaviti odobrenu fotografiju pakovanja.
+
+## Opis za generisanje
+
+Landscape 3:2 photoreal luxury outdoor cutlery store shipping editorial. Studio photograph for a Serbian artisan knife store, gritty premium industrial style. A single closed unbranded long slim rectangular black kraft cardboard mailer parcel (proportions 3:1:0.7), seen from a high three-quarter view, diagonal from lower left toward upper right. A single vivid safety-orange matte paper packing tape band around the box near the right end, printed only with a small repeating motif of three short black diagonal slash marks ///. Thick finely textured charcoal cardboard with realistic folded edges and impeccable tactile detail. A beautiful dark brown stitched leather knife sheath, empty, with brass snap lies parallel in front of the box, on a textured black slate workbench. No visible blade. Strong directional warm orange rim light from upper right catching the package edge, cool neutral soft light from left, soft realistic shadows, atmospheric and sophisticated. Background fades to near black at edges particularly left. Compose both objects fully in frame at center-right, mostly within central 70 percent, strong graphic silhouette with breathing room. Only a photograph, no people, no labels, no words or lettering, no typography, no watermark, no inset, no UI.

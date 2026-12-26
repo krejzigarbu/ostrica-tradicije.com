@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Oštrica Tradicije · Čelik 2.0</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preload" as="image" href="assets/greben-demo.png">
+<link rel="stylesheet" href="celik-2.css">
+<script src="celik-2.js" defer></script>
+</head>
+<body id="vrh">
+<a class="skip" href="#ponuda">Pređi na proizvode</a>
+<div class="notice"><span data-icon="truck"></span>Besplatna dostava za porudžbine preko 10.000 RSD</div>
+<header>
+ <button class="mobile icon" data-action="menu" aria-label="Meni" data-icon="menu"></button>
+ <a class="brand" href="#vrh" aria-label="Oštrica Tradicije">Oštrica<br>tradicije</a>
+ <nav aria-label="Glavna navigacija">
+  <a href="#vrh" class="current">Početna</a>
+  <button data-action="catMenu" aria-expanded="false" aria-controls="dropdown">Kategorije <span data-icon="down"></span></button>
+  <button data-group="-1">Svi proizvodi</button><a href="#vodici">Vodiči</a><a href="#kontakt">Kontakt</a>
+ </nav>
+ <div class="tools">
+  <button class="icon" data-action="search" aria-label="Pretraži" data-icon="search"></button>
+  <button class="icon" data-action="saved" aria-label="Omiljeni proizvodi"><span data-icon="heart"></span><b id="savedCount" hidden>0</b></button>
+  <button class="icon" data-action="cart" aria-label="Korpa"><span data-icon="cart"></span><b id="cartCount">0</b></button>
+ </div>
+ <div id="dropdown" hidden></div>
+</header>
+<main>
+ <section class="showcase" aria-label="Izdvojeni modeli" aria-roledescription="Karusel" tabindex="0">
+  <div id="stage"></div>
+  <div class="heroBase">
+   <div class="slider">
+    <button class="round" aria-label="Prethodni model" data-move="-1" data-icon="back"></button>
+    <button class="round" aria-label="Sledeći model" data-move="1" data-icon="arrow"></button>
+    <div class="progress"><strong id="slideNo">01</strong><span><i></i></span>03</div>
+   </div>
+   <div class="thumbs" aria-label="Izaberi model"></div>
+  </div>
+  <div class="sr" aria-live="polite" id="announce"></div>
+ </section>
+ <section class="block categories" id="kategorije">
+  <div class="sectionHead"><h2>Kategorije</h2><button class="link" data-group="-1">Svi proizvodi <span data-icon="arrow"></span></button></div>
+  <div class="tiles"></div>
+ </section>
+ <section class="block" id="ponuda">
+  <div class="sectionHead"><h2>Proizvodi</h2><select aria-label="Sortiraj proizvode"><option value="0">Izdvojeno</option><option value="1">Cena rastuće</option><option value="-1">Cena opadajuće</option></select></div>
+  <div class="filters"></div>
+  <div class="cards" aria-live="polite"></div>
+  <button class="outline more">Prikaži još <span data-icon="down"></span></button>
+ </section>
+ <section class="block" id="vodici">
+  <div class="sectionHead"><h2>Vodiči</h2></div>
+  <div class="stories"></div>
+ </section>
+</main>
+<footer id="kontakt">
+ <div><a class="brand" href="#vrh">Oštrica<br>tradicije</a><a href="mailto:ostricatradicije@gmail.com">ostricatradicije@gmail.com</a></div>
+ <div><strong>Isporuka u Srbiji</strong><span>Kurirska služba · Plaćanje pouzećem</span><span>Besplatna dostava za porudžbine preko 10.000 RSD</span></div>
+ <a class="round" href="#vrh" data-icon="top" aria-label="Nazad na vrh"></a>
+ <small>Čelik 2.0 · Dizajnerski predlog sa probnim podacima. Prikaz modela Crni Greben je generisan. Poručivanje nije omogućeno.</small>
+</footer>
+<dialog id="drawer" aria-labelledby="panelTitle"><div id="panel"></div></dialog>
+<dialog id="zoom" aria-label="Uvećana fotografija"><button class="round" aria-label="Zatvori fotografiju" data-action="closeZoom" data-icon="close"></button><img alt=""></dialog>
+<div class="toast" role="status"></div>
+</body></html>
