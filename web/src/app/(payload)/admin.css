@@ -1,0 +1,22 @@
+@import '../../components/admin/catalog.css';
+@import '../../components/admin/editor.css';
+.ot-mark { font: 400 17px/1.25 system-ui,sans-serif; letter-spacing: .48em; text-transform: uppercase; display: inline-block; text-align: left }
+.ot-mark::before { content: ''; display: block; width: 30px; height: 11px; transform: skew(-20deg); background: repeating-linear-gradient(90deg,#ff5c24 0 5px,transparent 5px 10px); margin-bottom: 12px }
+.ot-icon { display: inline-block; width: 14px; height: 12px; transform: skew(-18deg); background: repeating-linear-gradient(90deg,#ff5c24 0 3px,transparent 3px 5px) }
+@font-face { font-family: Manrope; src: url('/fonts/manrope.ttf'); font-weight: 200 800; font-display: swap }
+@font-face { font-family: Oswald; src: url('/fonts/oswald.ttf'); font-weight: 200 700; font-display: swap }
+@font-face { font-family: Ubuntu; src: url('/fonts/ubuntu.ttf'); font-weight: 300; font-display: swap }
+html[data-theme=dark] {
+  --font-body: Manrope, system-ui, sans-serif;
+  --theme-bg: #101113;
+  --theme-elevation-0: #101113;
+  --theme-elevation-50: #191a1d;
+  --theme-elevation-100: #222327;
+  --theme-elevation-150: #2e2f32;
+  --theme-text: #f7f6f3;
+}
+html[data-theme=dark] .btn--style-primary { background: #ff652f; color: #111214; border-radius: 7px; font-weight: 800 }
+html[data-theme=dark] .btn--style-primary:hover { background: #ff8053 }
+.login__wrap { border: 1px solid #343538; padding: 36px; background: #191a1d; border-radius: 16px }
+.login__brand .ot-mark { font-family: Ubuntu,sans-serif; font-weight: 300 }
+.nav__link.active { color: #ff7543 }

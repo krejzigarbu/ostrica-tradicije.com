@@ -1,0 +1,104 @@
+.ot-panel dialog {position:fixed; inset:0; padding:0; margin:auto 0 auto auto; width:min(680px,100%);height:100dvh;max-height:100dvh; max-width:100%; background:#17181b; color:var(--text);border:1px solid #36383d; box-shadow:0 14px 100px #0006; overflow:hidden}
+.ot-panel dialog[open],.ot-panel dialog form {display:flex;flex-direction:column;min-height:0;flex:1}
+.ot-panel dialog[open] {animation:ot-show .22s ease-out}
+.ot-panel dialog.ot-small {height:auto;max-height:90dvh;width:min(540px,96%);margin:auto;border-radius:14px}
+.ot-panel dialog::backdrop {background:#050608b0;backdrop-filter:blur(3px)}
+.ot-panel dialog header,.ot-panel dialog footer {padding:20px 30px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);justify-content:space-between}
+.ot-panel dialog footer {border-top:1px solid var(--line);border-bottom:none;justify-content:end;flex-wrap:wrap}
+.ot-panel dialog footer button:not(.primary),.ot-drop>button {border:1px solid #3b3c42;padding:11px 14px;font-size:13px}
+.ot-panel dialog footer button:first-child:not(:last-child) {margin-right:auto}
+.ot-scroll {overflow:auto;padding:26px 30px;flex:1;overscroll-behavior:contain}
+.ot-panel fieldset {display:grid;gap:22px;padding:0;min-width:0; border:0}
+.ot-panel label,.ot-label {font-size:13px;font-weight:750;display:block}
+.ot-panel .ot-label {display:flex;margin-bottom:9px}
+.ot-label small,.ot-drop small {color:var(--sub);font-size:12px;font-weight:500}
+.ot-panel dialog :is(input:not([type=checkbox],[hidden]),textarea,select) {display:block;background:#101113}
+.ot-panel dialog label :is(input:not([type=checkbox]),textarea) {margin-top:8px}
+.ot-panel textarea {resize:vertical;min-height:80px}
+.ot-pair {display:grid; grid-template-columns:1.7fr 1fr;gap:16px}
+.ot-panel .ot-link {color:#ff814e; padding:0;font-size:13px;gap:4px}
+.ot-chips button {border:1px solid #393a3f; border-radius:20px; padding:8px 13px; font-weight:600; font-size:13px}
+.ot-chips [aria-pressed=true] {border-color:#ff692e;background:#ff612a14;color:#ff885a}
+.ot-chips svg {width:15px}
+.ot-panel .ot-check {display:flex;gap:10px;align-items:center}
+.ot-panel details {border-top:1px solid var(--line);padding-top:17px}
+.ot-panel details[open]>*+* {margin-top:17px}
+.ot-panel summary {cursor:pointer;font-weight:700}
+.ot-panel details[open] svg {transform:rotate(180deg)}
+.ot-panel [role=alert] {padding:12px 24px;color:#ffb198;background:#362222}
+.ot-drop {display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:center;padding:18px 12px;background:#131416;border:1px dashed #505258;border-radius:10px;min-height:115px}
+.ot-drop.over {border-color:var(--orange)}
+.ot-thumb {position:relative}
+.ot-thumb button:first-child {padding:0;display:block;width:90px;height:64px;overflow:hidden;opacity:1}
+.ot-thumb:first-child {outline:2px solid var(--orange);border-radius:7px}
+.ot-thumb button:last-child {position:absolute;right:-6px;top:-7px;border-radius:50%;background:#292a30;padding:4px}
+.ot-thumb svg {width:15px;height:15px}
+.ot-library {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}
+.ot-library button {display:block;padding:0;aspect-ratio:1.45;overflow:hidden;position:relative;background:#28292d}
+.ot-library [aria-pressed=true] {outline:2px solid var(--orange)}
+.ot-library svg {position:absolute;top:5px;right:5px;border-radius:50%;background:var(--orange);color:#111;padding:2px}
+@keyframes ot-show {from {opacity:0;transform:translateX(22px)}}
+@media(max-width:1120px) {
+  .ot-panel {grid-template-columns:200px minmax(0,1fr);--pad:24px}
+  .ot-brand {padding-left:22px}
+  .ot-brand .ot-mark {font-size:12px}
+  .ot-panel nav {padding-inline:10px}
+  .ot-row {padding-inline:13px;gap:10px;grid-template-columns:16px minmax(0,1.4fr) minmax(0,1fr) 100px 88px 68px}
+  .ot-panel .ot-name {gap:9px}
+  .ot-name span {width:58px;height:44px}
+}
+@media(max-width:980px) {
+  .ot-panel {display:block}
+  .ot-panel aside {display:none}
+  .ot-panel aside.open {display:flex;position:fixed;z-index:15;inset:0 auto 0 0;width:245px}
+  .ot-panel .ot-shade {display:block;position:fixed;inset:0;z-index:14;background:#0009}
+  .ot-bar button {display:flex;padding-left:0}
+}
+@media(max-width:760px) {
+  .ot-panel {--pad:16px}
+  .ot-body {padding-top:24px}
+  .ot-title {margin-bottom:20px}
+  .ot-title h1 {font-size:30px;gap:10px}
+  .ot-title h1:before {width:5px}
+  .ot-bar {height:56px;gap:6px}
+  .ot-bar>span,.ot-bar>svg {display:none}
+  .ot-panel button.primary {font-size:13px;padding:11px 12px;gap:5px}
+  .ot-tabs {gap:16px;justify-content:space-between}
+  .ot-panel .ot-tabs button {gap:5px;font-size:12px}
+  .ot-tabs b {padding:2px 4px;min-width:18px}
+  .ot-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:15px 0}
+  .ot-search {grid-column:1/-1}
+  .ot-panel .ot-controls select {padding:0 22px 0 10px;max-width:none}
+  .ot-controls svg:first-child:not(:only-child) {display:none}
+  .ot-controls .ot-search svg:first-child {display:block}
+  .ot-row {grid-template-columns:17px minmax(0,1fr) auto;gap:8px 12px;padding:15px 12px}
+  .ot-panel .ot-name {grid-column:2/4}
+  .ot-row .ot-tags {grid-row:3;grid-column:2}
+  .ot-row>strong {grid-row:2;grid-column:2}
+  .ot-row>.ot-status {grid-row:2;grid-column:3;justify-self:end}
+  .ot-actions {grid-row:3;grid-column:3}
+  .ot-head span {display:none}
+  .ot-head:after {content:"Označi sve na strani";grid-column:2/4}
+  .ot-name span {width:76px;height:50px}
+  .ot-selection {padding:6px 10px}
+  .ot-panel dialog header,.ot-panel dialog footer,.ot-scroll {padding:16px}
+  .ot-panel dialog footer {gap:8px}
+  .ot-panel dialog footer button:not(.primary) {padding:10px 9px;font-size:12px}
+  .ot-panel dialog:not(.ot-small) footer .primary {flex:auto}
+  .ot-panel fieldset {gap:17px}
+  .ot-pair {gap:10px}
+  .ot-drop {gap:8px}
+  .ot-panel .ot-drop>button {padding:9px}
+  .ot-panel dialog input:not([type=checkbox],[hidden]),.ot-panel dialog textarea {font-size:16px}
+  .ot-note {width:max-content;max-width:95vw}
+}
+@media(max-width:380px) {
+  .ot-title h1 {font-size:24px}
+  .ot-tabs {gap:7px}
+  .ot-tabs b {display:none}
+  .ot-title .primary svg {display:none}
+  .ot-pair {grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce) {
+  .ot-panel *,.ot-panel dialog[open] {animation:none;transition:none}
+}

@@ -1,0 +1,147 @@
+.about {
+  --space:clamp(60px,6.5vw,124px);
+  overflow-wrap:anywhere;
+  color:var(--paper);
+}
+.about p {
+  white-space:pre-line;
+  font-size:clamp(16px,1.2vw,22px);
+  line-height:1.8;
+  color:#c6c7cb;
+}
+.about strong {color:var(--paper);font-weight:800}
+.about-hero {
+  min-height:clamp(540px,43vw,850px);
+  position:relative;
+  isolation:isolate;
+  background:#0a0b0d;
+  display:grid;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+}
+.about-visual {position:absolute;inset:0;z-index:-1;overflow:hidden}
+.about-visual img {object-position:68% 62%}
+.about-visual:after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(8,9,10,.96),rgba(8,9,10,.75) 28%,transparent 58%),
+             linear-gradient(0deg,#08090b65,transparent 25%);
+}
+.about-intro {padding:clamp(52px,4.4vw,90px) var(--pad)}
+.about-intro h1 {
+  display:block;
+  font-size:clamp(76px,7.6vw,148px);
+  width:fit-content;
+  margin:clamp(22px,1.85vw,44px) 0;
+  line-height:1.05;
+}
+.about-intro h1 span:first-child {padding-top:.2em;margin-top:-.2em}
+.about-intro p {max-width:min(42ch,40vw);line-height:1.7;color:#d3d4d6}
+.about-scroll {width:fit-content;gap:16px;margin-top:clamp(28px,2.8vw,56px)}
+.about-scroll .round {border-color:#ffffff59}
+.about-scroll:hover .round {background:var(--hot);border-color:var(--hot)}
+.about-scroll:hover svg {color:#101113;transform:translateY(2px)}
+.about-scroll svg {width:18px}
+.about-row {
+  display:grid;
+  grid-template-columns:minmax(0, .84fr) minmax(0,1.16fr);
+  align-items:center;
+  gap:clamp(48px,8vw,165px);
+  padding-inline:var(--pad);
+}
+.about-story {padding-block:var(--space)}
+.about-story p {font-size:clamp(19px,1.62vw,32px);line-height:1.63;text-wrap:pretty}
+.about-date {width:fit-content;justify-self:center}
+.about-year {
+  font:600 clamp(112px,11.6vw,220px)/1 Oswald,sans-serif;
+  letter-spacing:-.048em;
+  color:transparent;
+  -webkit-text-stroke:1.6px #fff9;
+  background:linear-gradient(105deg,var(--paper) 0 48%,transparent 48.2% 100%) no-repeat;
+  background-size:225% 100%;
+  background-clip:text;
+  padding:0 .035em .08em 0;
+}
+.about-year i {font-style:normal;color:var(--hot);-webkit-text-stroke:0}
+.about-scale {
+  position:relative;
+  height:14px;
+  border-top:1px solid #ffffff45;
+  margin-top:16px;
+  background:repeating-linear-gradient(90deg,#ffffff55 0 1px,transparent 1px 40px),
+    repeating-linear-gradient(90deg,#ffffff40 0 1px,transparent 1px 8px) 0 0/100% 6px no-repeat;
+}
+.about-scale:after {content:"";position:absolute;right:0;top:-3px;background:var(--hot);width:3px;height:19px}
+.about-selection {padding-bottom:var(--space)}
+.about-detail {
+  position:relative;
+  aspect-ratio:1;
+  background:#1a1b1e;
+  overflow:hidden;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%);
+}
+.about-detail img {transition:transform .9s var(--ease)}
+.about-detail:hover img {transform:scale(1.046)}
+.about-copy h2 {margin-bottom:clamp(20px,2vw,38px)}
+.about h2:before {flex:none}
+.about-copy blockquote {margin:clamp(24px,2.7vw,52px) 0 0;padding:0 0 0 clamp(20px,2vw,34px);border-left:3px solid var(--hot)}
+.about-copy blockquote p {font-size:clamp(19px,1.58vw,30px);line-height:1.58;color:var(--paper)}
+.about-copy blockquote strong {color:#ff784b}
+.about-mission {
+  padding-block:var(--space);
+  background:linear-gradient(108deg,#191a1c,#101113 72%);
+  border-block:1px solid var(--line);
+}
+.about-drawing {width:100%;height:auto;color:#b1b3b8;margin-top:32px;transform:rotate(-9deg)}
+.about-welcome {margin-top:24px}
+.about-welcome p {font-weight:800;color:var(--paper);text-wrap:balance}
+.about-copy .cta {margin-top:32px;width:fit-content}
+main:has(.about)+footer {margin-top:0}
+@media(max-width:1060px){
+  .about-visual:after {background:linear-gradient(90deg,#090a0bf5,#090a0ba8 36%,transparent 72%)}
+  .about-intro p {max-width:44vw}
+  .about-row {gap:5vw}
+  .about-year {font-size:13vw}
+}
+@media(min-width:721px) and (max-width:920px){
+  .about-visual img {object-position:46% 62%}
+  .about-intro p {max-width:40vw}
+}
+@media(max-width:720px){
+  .about {--space:44px}
+  .about-hero {display:block;min-height:0}
+  .about-visual {position:relative;height:66vw}
+  .about-visual img {object-position:98% 60%}
+  .about-visual:after {background:linear-gradient(0deg,#0a0b0d,transparent 35%)}
+  .about-intro {padding:0 var(--pad) 34px;margin-top:-7vw}
+  .about-intro h1 {font-size:clamp(54px,14.6vw,84px);margin:15px 0 18px}
+  .about p {font-size:15px;line-height:1.7}
+  .about-intro p {max-width:46ch}
+  .about-scroll {gap:12px;margin-top:23px;font-size:10px}
+  .about-scroll .round {width:38px;height:38px}
+  .about-row {grid-template-columns:minmax(0,1fr);gap:26px}
+  .about-date {justify-self:start}
+  .about-year {font-size:clamp(83px,22vw,108px);-webkit-text-stroke-width:1px}
+  .about-scale {margin-top:10px;height:10px}
+  .about-story p,.about-copy blockquote p {font-size:18px;line-height:1.6}
+  .about-detail {aspect-ratio:1.06}
+  .about-drawing {width:min(100%,390px);margin:25px auto 0}
+  .about-copy .cta {height:48px;font-size:11px;margin-top:24px}
+}
+@keyframes about-year {from{background-position:100% 0}to{background-position:0 0}}
+@keyframes about-draw {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes about-zoom {from{transform:scale(1.07)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference) {
+  .about-visual img {animation:about-zoom 1.65s var(--ease) both}
+  .about-intro .kicker,.about-intro p,.about-scroll {animation:reveal .8s var(--ease) both}
+  .about-intro p {animation-delay:.17s}
+  .about-scroll {animation-delay:.27s}
+  .about-year {animation:about-year 1.2s .3s var(--ease) both}
+  @supports (animation-timeline:view()){
+    .about-year,.about-story p,.about-detail,.about-copy,.about-drawing path {
+      animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 38%;
+    }
+    .about-year {animation-name:about-year;animation-range:entry 5% entry 85%}
+    .about-detail {animation-name:swipe;animation-range:entry 0% entry 52%}
+    .about-drawing path {stroke-dasharray:1;animation-name:about-draw;animation-range:entry 0% cover 36%}
+  }
+}

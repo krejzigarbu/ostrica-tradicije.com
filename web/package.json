@@ -1,0 +1,58 @@
+{
+  "name": "ostrica-tradicije",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 3100",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 3100",
+    "check": "tsc --noEmit",
+    "lint": "eslint .",
+    "payload": "payload",
+    "types": "payload generate:types",
+    "importmap": "payload generate:importmap",
+    "migrate": "payload migrate",
+    "seed": "tsx scripts/seed.ts",
+    "test:catalog": "tsx scripts/check-catalog.ts",
+    "test:listing": "tsx scripts/check-listing.ts",
+    "test:orders": "tsx scripts/check-orders.ts",
+    "test:mail": "tsx scripts/check-mail.ts",
+    "preview:mail": "tsx scripts/preview-mail.ts",
+    "mail:run": "tsx scripts/send-mail.ts",
+    "test:purchase": "tsx scripts/check-purchase.ts",
+    "test:guides": "tsx scripts/check-guides.ts",
+    "db:start": "node scripts/postgres.mjs start",
+    "db:stop": "node scripts/postgres.mjs stop",
+    "db:status": "node scripts/postgres.mjs status"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "3.97.0",
+    "@payloadcms/next": "3.97.0",
+    "@payloadcms/translations": "3.97.0",
+    "@payloadcms/ui": "3.97.0",
+    "dotenv": "^16.4.7",
+    "graphql": "^16.8.1",
+    "motion": "^12.0.0",
+    "next": "16.5.3",
+    "payload": "3.97.0",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "sharp": "0.35.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^26",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.5.3",
+    "playwright-core": "1.66.1",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": "^22.23.5 || ^24.22.3 || >=26.13.1"
+  }
+}

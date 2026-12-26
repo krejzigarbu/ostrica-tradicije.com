@@ -1,0 +1,73 @@
+.ot-panel .od-refresh {border:1px solid var(--line);background:var(--card);padding:10px 16px;font-size:13px}
+.ot-panel .od-tabs {display:flex;gap:clamp(14px,2vw,34px);overflow:auto;scrollbar-width:thin}
+.ot-panel .od-tabs button {white-space:nowrap;font-size:13px}
+.od-tools,.od-tools label,.od-between,.od-contact {display:flex;align-items:center;gap:16px}
+.od-tools {margin:24px 0 18px}
+.od-select {display:none}
+.od-tools label {gap:9px;cursor:pointer;padding:8px 0}
+.od-tools .ot-search {max-width:480px;margin-right:auto}
+.od-row,.ot-panel .od-table button.od-row {
+  display:grid;width:100%;text-align:left;grid-template-columns:1.12fr 1.45fr 1fr 1fr 1fr 18px;gap:14px;
+  align-items:center;padding:19px 22px;border-bottom:1px solid var(--line);border-radius:0;font-variant-numeric:tabular-nums;
+}
+.od-row span {min-width:0;overflow-wrap:anywhere}
+.ot-panel .od-table .od-row:hover:not(:disabled) {background:#222327;color:var(--text)}
+.od-row small,.od-line small,.od-event small {display:block;font-size:12px;color:var(--sub);font-weight:500;margin-top:4px}
+.od-row svg {color:var(--sub)}
+.od-row:hover svg {color:var(--orange)}
+.od-head {text-transform:uppercase;font-size:11px;letter-spacing:.1em;color:var(--sub);background:#222327}
+.od-status {display:flex;align-items:center;font-size:12px;gap:7px;font-weight:750;color:#c3c7ce}
+.od-status:before {content:'';border-radius:50%;width:7px;height:7px;background:currentColor}
+.od-status.received {color:#ff8657}
+.od-status.confirmed {color:#f0c672}
+.od-status.shipped {color:#80b9fe}
+.od-status.delivered {color:#73d9ae}
+.od-paid {color:#c7c9d0;font-weight:600;font-size:13px}
+.od-empty {text-align:center;padding:65px 20px}
+.od-empty>svg {color:var(--orange);width:44px;height:44px}
+.ot-panel .od-empty h2 {justify-content:center;margin:17px auto 10px;font-size:23px}
+.ot-panel .od-empty h2:before {display:none}
+.od-empty p {color:var(--sub)}
+.od-section {border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:22px;overflow-wrap:anywhere}
+.od-section h3 {font-size:16px;margin:0}
+.od-section time {font-size:12px;color:var(--sub)}
+.od-between {justify-content:space-between;margin-bottom:12px;color:#e7e7e9}
+.od-section>p {color:#c8cbd1;line-height:1.7}
+.od-contact {color:#ff8554;font-size:13px;margin-top:9px;flex-wrap:wrap;gap:7px 18px}
+.od-note {padding:12px;background:#222326;margin-top:16px!important;border-left:2px solid var(--orange)}
+.od-line {display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:14px;margin:18px 0}
+.od-line>span {display:block;width:60px;height:52px;background:#0b0c0e;border-radius:6px;overflow:hidden}
+.ot-panel .od-line img {object-fit:contain}
+.od-money {font-size:18px;font-weight:800;margin-bottom:0}
+.od-detail fieldset select {margin-top:8px}
+.od-detail details {margin-top:22px;overflow-wrap:anywhere}
+.od-event {font-size:13px;background:#202125;padding:12px;white-space:pre-line}
+.od-event small {margin-block:5px}
+.od-mail .od-event {margin-top:12px;border-radius:8px}
+.od-mail strong {color:#f0c672}
+.od-mail .sent {color:#73d9ae}
+.od-mail .failed {color:#ff8657}
+.od-mail iframe {display:block;width:100%;height:min(65vh,580px);border:0;margin-top:14px;border-radius:5px;background:white}
+.ot-panel .od-mail button {margin-top:10px;border:1px solid var(--line);padding:9px 12px;font-size:13px}
+@media(max-width:1100px){
+  .od-row,.ot-panel .od-table button.od-row {padding-inline:13px;font-size:12px;gap:8px}
+  .od-row small,.od-row .od-paid {font-size:11px}
+}
+@media(max-width:760px){
+  .ot-panel .od-refresh {padding:8px 10px;font-size:12px}
+  .od-row.od-head {display:none}
+  .ot-panel .od-table button.od-row {grid-template-columns:1fr auto;gap:11px 5px;font-size:14px;padding:16px}
+  .od-row span:nth-child(2) {grid-row:2}
+  .od-row span:nth-child(3) {grid-column:2;grid-row:1;text-align:right}
+  .od-row span:nth-child(4) {justify-self:end}
+  .od-row>svg {justify-self:end}
+  .ot-panel .od-tabs {display:none}
+  .od-tools .od-select {display:block}
+  .od-tools {display:grid;gap:12px;grid-template-columns:minmax(0,1fr) auto;margin-block:15px}
+  .od-tools .ot-search {width:100%;max-width:none;grid-column:1/-1}
+  .od-tools label {font-size:13px}
+  .od-tools input[type=search] {font-size:13px}
+  .od-section time {font-size:10px}
+  .od-line {gap:8px;grid-template-columns:46px minmax(0,1fr) auto;font-size:13px}
+  .od-line>span {width:46px;height:46px}
+}
