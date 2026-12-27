@@ -1,6 +1,7 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "./steel.css";
+.demo-notice{background:#202328;color:#fff;text-align:center;padding:8px 16px;font:600 13px/1.5 Manrope,sans-serif}
 .notice:focus-visible{outline:2px solid #101113;outline-offset:-4px}
 .notice svg:last-child{width:1.15em;transition:transform .3s var(--ease)}
 .notice:hover svg:last-child{transform:translateX(3px)}

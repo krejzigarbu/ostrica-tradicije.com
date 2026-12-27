@@ -1,4 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { rsLatin } from '@payloadcms/translations/languages/rsLatin'
 import { config as loadEnv } from 'dotenv'
 import path from 'node:path'
@@ -40,6 +41,13 @@ export default buildConfig({
     migrationDir: path.join(src,'migrations'),
   }),
   collections: [Products, Categories, Orders, Media, Posts, Users],
+  plugins: [
+    vercelBlobStorage({
+      collections: { media: true },
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+      alwaysInsertFields: true,
+    }),
+  ],
   globals: [About, Contact, Delivery, Policies, Faq],
   typescript: { outputFile: path.join(src, 'payload-types.ts') },
 })

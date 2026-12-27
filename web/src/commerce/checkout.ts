@@ -39,7 +39,7 @@ function customerData(raw:unknown): Customer {
 export function delivery(subtotal:number) {
   if (subtotal > freeAbove) return {shipping:0,testRate:false}
   const configured = process.env.DELIVERY_RSD?.trim()
-  if (configured && /^[1-9]\d{0,6}$/.test(configured)) return {shipping:Number(configured),testRate:false}
+  if (configured && /^[1-9]\d{0,6}$/.test(configured)) return {shipping:Number(configured),testRate:process.env.OT_DEMO === '1'}
   const db = new URL(process.env.DATABASE_URL!)
   if (db.hostname === '127.0.0.1' && db.port === '55432' && db.pathname === '/ostrica_dev') {
     return {shipping:500,testRate:true}
@@ -76,7 +76,12 @@ export async function checkout(payload:Payload, body:Record<string,unknown>) {
   const key = body.key
   if (body.action !== 'order' || typeof key !== 'string' || !/^[a-f0-9-]{36}$/i.test(key) ||
       typeof body.version !== 'string' || body.version.length !== 64) throw new InputError('Osveži obračun korpe.')
-  const customer = customerData(body.customer)
+  const input = customerData(body.customer)
+  // Na javnom probnom sajtu ne upisujemo podatke posetioca, ni u preglede poruka.
+  const customer = process.env.OT_DEMO === '1' ? {
+    name:'Probni kupac', phone:'000000000', street:'Probna ulica 1', city:'Probni grad',
+    postal:'00000', email:input.email ? 'kupac@example.test' : '', note:'',
+  } : input
   const signature = hash({items,customer,version:body.version})
   // Private server-only lookup. Return the receipt number and amount, never the delivery address.
   async function previous() {

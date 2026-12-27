@@ -14,6 +14,9 @@ export const metadata:Metadata={
 export default async function Layout({children}:{children:React.ReactNode}){
  const [groups, {email,instagram,facebook}]=await Promise.all([categories(), contact()])
  return <html lang="sr-Latn" data-scroll-behavior="smooth"><body>
+   {process.env.OT_DEMO === '1' && <aside className="demo-notice">
+     Probna prodavnica · Porudžbine se ne isporučuju. Koristi samo izmišljene podatke.
+   </aside>}
    <Frame groups={groups} contacts={{email,instagram,facebook}} year={new Date().getFullYear()}>{children}</Frame>
  </body></html>
 }

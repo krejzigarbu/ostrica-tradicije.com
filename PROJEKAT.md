@@ -39,6 +39,12 @@ Za ovu Windows instalaciju PostgreSQL je u korisničkoj fascikli izvan projekta.
 
 Korisnik je odobrio slanje celog projekta, uključujući dokumentaciju i prototipove, u javni repozitorijum [krejzigarbu/ostrica-tradicije.com](https://github.com/krejzigarbu/ostrica-tradicije.com) na granu `main`. Lozinke, ključevi, lokalna baza, lični podaci kupaca i puni WordPress izvozi ostaju van Gita. Prilikom predaje proveriti da klijent ima kontrolu nad repozitorijumom. Objavljivanje sajta i promene DNS-a zahtevaju zaseban nalog.
 
+## Probno okruženje na Vercelu | 27. decembar 2026.
+
+Korisnik je izabrao zasebnu PostgreSQL bazu na besplatnom Neon planu za testiranje projekta `web` na Vercelu. Koristiti isključivo probne podatke. Lokalna baza ostaje na računaru, a tajne za test okruženje ostaju van repozitorijuma. Izbor produkcionog hostinga, trajnog skladišta fotografija i prelazak sa stare prodavnice ostaju odvojene odluke.
+
+Korisnik je odobrio povezivanje i pokretanje probnog sajta na Vercelu. Projekat `web` koristi Neon `neon-coral-window` i za javne probne fotografije Vercel Blob `ostrica-tradicije-test`. Vercel okruženje Production za `main` ovde označava probni sajt na adresi `vercel.app`. Sajt na domenu klijenta ostaje aktivan. Probna tarifa je 500 RSD, bez stvarnog slanja imejlova i isporuke.
+
 ## Korpa i porudžbine | 20. decembar 2026.
 
 Korisnik je odobrio razvoj korpe, poručivanja i upravljanja porudžbinama u stilu Čelik 2.0. Lokalno je primenjena kupovina bez registracije uz jedan obrazac, obavezne podatke za isporuku i opcioni imejl. Cena se računa na serveru u celim dinarima. Kurirska dostava je besplatna isključivo preko 10.000 RSD. Iznos od 500 RSD za manje porudžbine i za sam prag služi samo za probu u lokalnoj bazi. Čekamo potvrđenu tarifu.

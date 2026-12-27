@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1 --port 3100",
     "build": "next build",
+    "vercel:build": "tsx scripts/prepare-vercel.ts && next build",
     "start": "next start --hostname 127.0.0.1 --port 3100",
     "check": "tsc --noEmit",
     "lint": "eslint .",
@@ -29,6 +30,7 @@
   "dependencies": {
     "@payloadcms/db-postgres": "3.97.0",
     "@payloadcms/next": "3.97.0",
+    "@payloadcms/storage-vercel-blob": "3.97.0",
     "@payloadcms/translations": "3.97.0",
     "@payloadcms/ui": "3.97.0",
     "dotenv": "^16.4.7",

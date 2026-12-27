@@ -5,7 +5,7 @@ export const sender = 'Oštrica Tradicije <porudzbine@ostrica-tradicije.com>'
 
 // Lokalna baza uvek radi bez isporuke, čak i sa postavljenim ključem.
 export function mailEnabled() {
-  if (process.env.ORDER_EMAIL_MODE !== 'resend') return false
+  if (process.env.OT_DEMO === '1' || process.env.ORDER_EMAIL_MODE !== 'resend') return false
   const db = new URL(process.env.DATABASE_URL!)
   return db.pathname !== '/ostrica_dev' && !['localhost','127.0.0.1','[::1]'].includes(db.hostname)
 }

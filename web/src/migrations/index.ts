@@ -6,7 +6,8 @@ import * as migration_20261221_150702_contact from './20261221_150702_contact';
 import * as migration_20261221_151904_delivery from './20261221_151904_delivery';
 import * as migration_20261221_154212_policies from './20261221_154212_policies';
 import * as migration_20261221_155409_faq from './20261221_155409_faq';
-import * as orderMail from './20261226_233600_order_mail';
+import * as migration_20261226_233600_order_mail from './20261226_233600_order_mail';
+import * as migration_20261227_110717_vercel_media from './20261227_110717_vercel_media';
 
 export const migrations = [
   {
@@ -47,11 +48,16 @@ export const migrations = [
   {
     up: migration_20261221_155409_faq.up,
     down: migration_20261221_155409_faq.down,
-    name: '20261221_155409_faq'
+    name: '20261221_155409_faq',
   },
   {
-    up: orderMail.up,
-    down: orderMail.down,
+    up: migration_20261226_233600_order_mail.up,
+    down: migration_20261226_233600_order_mail.down,
     name: '20261226_233600_order_mail',
+  },
+  {
+    up: migration_20261227_110717_vercel_media.up,
+    down: migration_20261227_110717_vercel_media.down,
+    name: '20261227_110717_vercel_media'
   },
 ];

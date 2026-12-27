@@ -2,6 +2,14 @@
 
 Next.js, TypeScript, Tailwind CSS, Motion i Payload dele jednu aplikaciju. Administracija je na [lokalnom panelu](http://127.0.0.1:3100/admin), a prodavnica na [početnoj strani](http://127.0.0.1:3100/).
 
+## Probni sajt na Vercelu
+
+Koren Vercel projekta je `web/`. Grana `main` pokreće Vercel Production za **probnu** prodavnicu, na zasebnoj adresi `vercel.app`. Za Vercel su potrebni `DATABASE_URL` iz Neon integracije, jak i stabilan `PAYLOAD_SECRET`, `SITE_URL` sa HTTPS adresom i `BLOB_READ_WRITE_TOKEN` iz javnog Vercel Blob skladišta za fotografije. Učitavati samo slike namenjene javnom prikazu. Lokalni razvoj bez Blob tokena i dalje koristi `web/media/`. Za postojeću lokalnu bazu pokrenuti `npm.cmd run migrate` pre korišćenja nove verzije.
+
+Probni sajt koristi `OT_DEMO=1`, `ORDER_EMAIL_MODE=preview` i `DELIVERY_RSD=500`. U tom režimu server proverava obrazac, zatim u porudžbinu i preglede poruka upisuje izmišljene podatke umesto unetih podataka kupca. Isporuka imejlova je isključena. Ovaj režim nije predviđen za stvarnu prodaju.
+
+Pri prvom pokretanju na novoj, izdvojenoj test bazi, privremena tajna `OT_INITIAL_PASSWORD` aktivira `scripts/prepare-vercel.ts` pre izgradnje. Potrebni su direktna Neon veza `DATABASE_URL_UNPOOLED`, odgovarajuća veza `DATABASE_URL` i uključeni fajlovi izvan korena aplikacije zbog slika iz `docs/dizajn/assets`. Skripta primenjuje migracije, pravi prvog probnog administratora ako korisnici ne postoje i dodaje probni katalog. Ne menja postojeću lozinku. Posle uspešne provere ukloniti privremenu promenljivu i ponoviti deploy. Redovan build bez ove promenljive ne pokreće migracije ili probni unos. Buduće migracije primeniti zasebno na odgovarajuću bazu pre puštanja promene.
+
 ## Pokretanje na ovom računaru
 
 Za prvi pregled server je pokrenut u pozadini na ovom računaru. Ako se stranica već otvara, nije potrebno pokretati drugu instancu. Posle ponovnog pokretanja Windowsa u PowerShell-u iz korena projekta pokrenuti sledeće komande.
