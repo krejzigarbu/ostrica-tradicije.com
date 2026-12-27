@@ -25,15 +25,17 @@ export default async function Page({ params, searchParams }: Args) {
         return <OrderDesk key={reference} reference={reference}/>
       }
       const options = { user, overrideAccess: false, depth: 0, pagination: false } as const
-      const [products, categories, photos, received] = await Promise.all([
+      const [products, categories, photos, received, published] = await Promise.all([
         payload.find({ ...options, collection: 'products', draft: true, sort: '-updatedAt' }),
         payload.find({ ...options, collection: 'categories', draft: true, sort: 'title' }),
         payload.find({ ...options, collection: 'media', sort: '-createdAt' }),
         payload.count({collection:'orders',user,overrideAccess:false,where:{status:{equals:'received'}}}),
+        payload.find({...options,collection:'products',draft:false,where:{_status:{equals:'published'}},
+          select:{available:true,hiddenFromStore:true}}),
       ])
       const query = await searchParams
       return <Catalog key={path} categoryView={path === 'collections/categories'}
-        products={products.docs} categories={categories.docs}
+        products={products.docs} categories={categories.docs} publishedProducts={published.docs}
         photos={photos.docs.map(({ id, alt, url }) => ({ id, alt, url }))}
         initialCategory={Number(query.category) || 0} received={received.totalDocs} />
     }

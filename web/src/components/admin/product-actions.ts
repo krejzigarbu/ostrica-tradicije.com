@@ -1,0 +1,17 @@
+'use server'
+
+import { headers } from 'next/headers'
+import { getPayload } from 'payload'
+import config from '@payload-config'
+import { applyChanges, type Change, type Target } from './product-changes'
+
+export async function changeProducts(action: Change, targets: Target[]): ReturnType<typeof applyChanges> {
+  const db = await getPayload({config})
+  const { user } = await db.auth({ headers: await headers() })
+  if (user?.collection !== 'users') return {error:'Prijavi se ponovo, pa osveži stranicu.'}
+  try {
+    return await applyChanges(db,user,action,targets)
+  } catch {
+    return {error:'Izmena nije potvrđena. Osveži stranicu i proveri stanje pre novog pokušaja.'}
+  }
+}

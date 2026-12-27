@@ -151,6 +151,7 @@ export interface Product {
   gallery?: (number | Media)[] | null;
   description: string;
   available?: boolean | null;
+  hiddenFromStore?: boolean | null;
   /**
    * Manji broj ide prvi. Ostavi prazno za prikaz samo u katalogu.
    */
@@ -439,6 +440,7 @@ export interface ProductsSelect<T extends boolean = true> {
   gallery?: T;
   description?: T;
   available?: T;
+  hiddenFromStore?: T;
   featureRank?: T;
   slug?: T;
   seoTitle?: T;

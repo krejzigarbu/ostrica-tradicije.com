@@ -38,6 +38,11 @@ Posle prijave na [administraciju](http://127.0.0.1:3100/admin) otvara se lista p
 - Za seriju proizvoda koristi **Objavi i dodaj sledeći**. Otvoriće se prazan obrazac sa istim kategorijama. Ikonica sa dva kvadrata kopira artikal u novi obrazac. Pre čuvanja proveri naziv, cenu i opis. Kopija dobija novu šifru i URL, bez isticanja na početnoj.
 - Za grupnu izmenu označi artikle i izaberi **Razvrstaj**. Gornje polje za izbor označava jednu stranicu od najviše 20 proizvoda. Izbor ostaje pri listanju, a briše se promenom filtera ili pretrage. Proveri broj izmena pre potvrde. Izmene objavljenih proizvoda odmah se vide na lokalnom sajtu. Ako se obrada prekine, prethodno sačuvane izmene ostaju.
 - U odeljku **Kategorije** klik na sliku ili naziv otvara proizvode u toj kategoriji, a olovka otvara podatke kategorije. U dodatnim podešavanjima postojećeg zapisa dostupna je istorija verzija.
+- **Dostupnost** menjaš direktno prekidačem u redu proizvoda. Isključeni proizvod ostaje na sajtu sa oznakom „Nedostupno“ i ne može da se poruči. Ponovni klik vraća mogućnost poručivanja.
+- **Na sajtu** prikazuje trenutnu vidljivost. Klikni na oko uz „Vidljiv“ da proizvod skloniš iz ponude. U kartici **Sakriveni** klikni na precrtano oko da ga vratiš. Dostupnost ostaje ista. Novi nacrt prvo objavi kroz obrazac. Oznaka „Izmene u nacrtu“ znači da uz objavljen proizvod postoji noviji nacrt. Prekidači menjaju odgovarajuće podešavanje obe verzije bez objave teksta nacrta.
+- **Kanta** otvara potvrdu trajnog brisanja. Proveri naziv i šifru pre potvrde. Fotografije ostaju u biblioteci. Ako artikal može da se vrati u ponudu, koristi oko.
+- Označi više artikala pa izaberi **Dostupno**, **Nedostupno** ili **Obriši**. Pregledaj ceo spisak i potvrdi. Ako obrada stane, osveži stranicu pre novog pokušaja. Promene se čuvaju u grupama do deset proizvoda.
+- Za veliki prikaz proizvoda na početnoj u **Dodatnim podešavanjima** popuni **Redosled na početnoj**. Prvom istaknutom proizvodu dodeli broj 1 i objavi ga.
 
 ## Blog
 

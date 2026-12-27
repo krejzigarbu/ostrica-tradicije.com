@@ -3,6 +3,9 @@ import Image from 'next/image'
 import type { Photo } from './data'
 
 const paths = {
+  eye:'M2 12Q6 5 12 5T22 12Q18 19 12 19T2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+  hidden:'M3 3l18 18M9 5.5Q10 5 12 5 18 5 22 12l-3 4M6 7Q4 9 2 12 6 19 12 19q3 0 5-1.5M10 10a3 3 0 0 0 4 4',
+  trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
   question:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 5 2.2Q12 12.5 12 14m0 3h.01',
   truck:'M2 17V5h12v12H8m6-9h4l4 5v4h-2m-6 0h2M8 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
   mail:'M2 5h20v14H2z M2 5l10 8L22 5',

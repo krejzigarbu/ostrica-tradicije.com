@@ -49,6 +49,12 @@ export const Categories: CollectionConfig = {
 export const Products: CollectionConfig = {
   slug:'products', labels:{singular:'Proizvod',plural:'Proizvodi'},
   ...editorial,
+  access: {
+    ...editorial.access,
+    read: ({req}) => req.user ? true : {
+      _status: { equals:'published' }, hiddenFromStore: { equals:false },
+    },
+  },
   admin:{useAsTitle:'title', group:'Prodavnica',listSearchableFields:['title','sku'],
     defaultColumns:['title','image','sku','price','categories','_status']},
   fields:[
@@ -66,6 +72,7 @@ export const Products: CollectionConfig = {
     {name:'gallery',label:'Dodatne fotografije',type:'upload',relationTo:'media',hasMany:true},
     {name:'description',type:'textarea',label:'Opis proizvoda',required:true},
     {name:'available',label:'Može se poručiti',type:'checkbox',defaultValue:true,admin:{position:'sidebar'}},
+    {name:'hiddenFromStore',label:'Sakrij sa sajta',type:'checkbox',defaultValue:false,admin:{position:'sidebar'}},
     {name:'featureRank',type:'number',min:1,label:'Redosled na početnoj',admin:{
       position:'sidebar',description:'Manji broj ide prvi. Ostavi prazno za prikaz samo u katalogu.'},
       hooks:{beforeDuplicate:[()=>null]}},

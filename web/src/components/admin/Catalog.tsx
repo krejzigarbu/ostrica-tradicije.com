@@ -7,9 +7,11 @@ import { Logo } from '../Brand'
 import { Editor, type Edit } from './Editor'
 import { Glyph, Picture, Status } from './Parts'
 import { Bulk } from './Bulk'
+import { QuickControls, useProductActions } from './ProductActions'
 import { idOf, idsOf, normalize, published, toggle, type Photo, type Shelf } from './data'
 
-type Props = { categoryView: boolean, categories: Category[], products: Product[], photos: Photo[], initialCategory: number, received:number }
+type Flags = Pick<Product,'id'|'available'|'hiddenFromStore'>
+type Props = { categoryView: boolean, categories: Category[], products: Product[], publishedProducts:Flags[], photos: Photo[], initialCategory: number, received:number }
 const size = 20
 const routes = '/admin/collections/'
 const replace = <T extends {id: number},>(items: T[], item: T) => [item, ...items.filter(x => x.id !== item.id)]
@@ -54,6 +56,7 @@ export function Shell({ categoryView, orderView, received, children }: { categor
 export function Catalog(props: Props) {
   const { categoryView } = props
   const [products, setProducts] = useState(props.products)
+  const [live, setLive] = useState(() => new Map(props.publishedProducts.map(p=>[p.id,p])))
   const [categories, setCategories] = useState(props.categories)
   const [photos, setPhotos] = useState(props.photos)
   const [query, search] = useState('')
@@ -66,6 +69,21 @@ export function Catalog(props: Props) {
   const [serial, resetForm] = useState(0)
   const [bulk, organize] = useState(false)
   const [note, notify] = useState('')
+  const {request,busy,feedback}=useProductActions((docs,deleted,completed,action)=>{
+    const changed = new Map(docs.map(p=>[p.id,p]))
+    setProducts(items=>items.filter(p=>!deleted.includes(p.id)).map(p=>changed.get(p.id) ?? p))
+    setLive(previous=>{
+      const next=new Map(previous)
+      for (const id of deleted) next.delete(id)
+      for (const p of docs) {
+        const current=next.get(p.id)
+        if (current) next.set(p.id,action==='hide'||action==='show'
+          ? {...current,hiddenFromStore:p.hiddenFromStore} : {...current,available:p.available})
+      }
+      return next
+    })
+    select(ids=>ids.filter(id=>!deleted.includes(id) && !completed.includes(id)))
+  },notify)
   useEffect(() => {
     if (!note) return
     const timer = setTimeout(() => notify(''), 3800)
@@ -78,12 +96,13 @@ export function Catalog(props: Props) {
   }
   const matches = products.filter(p => (!category || idsOf(p).includes(category)) &&
     normalize([p.title,p.sku].join(' ')).includes(normalize(query)))
-  const live = matches.filter(published).length
-  const sorted = matches.filter(p => !tab || (tab === 1) === published(p)).sort((a,b) => {
+  const group = (p:Product) => !live.has(p.id) ? 3 : live.get(p.id)?.hiddenFromStore ? 2 : 1
+  const sorted = matches.filter(p => !tab || tab === group(p)).sort((a,b) => {
     if (sort === 'name') return (a.title || '').localeCompare(b.title || '', 'sr-Latn')
     if (sort === 'cheap') return (a.price || 0) - (b.price || 0)
     if (sort === 'expensive') return (b.price || 0) - (a.price || 0)
-    return b.updatedAt.localeCompare(a.updatedAt)
+    // Server već vraća poslednje izmene prve. Red ostaje na mestu dok korisnik menja prekidače.
+    return 0
   })
   const last = Math.max(1, Math.ceil(sorted.length / size))
   const current = Math.min(page, last)
@@ -93,10 +112,14 @@ export function Catalog(props: Props) {
   const labels = new Map(categories.map(c => [c.id, c.title]))
   function reset() { go(1); select([]) }
   function clear() { reset(); search(''); filter(0); switchTab(0); order('recent') }
-  function update(p: Product) { setProducts(items => replace(items, p)) }
+  const chosen=products.filter(p=>selected.includes(p.id))
+  function update(p: Product) {
+    setProducts(items => replace(items, p))
+    if (published(p)) setLive(items=>new Map(items).set(p.id,{id:p.id,available:p.available,hiddenFromStore:p.hiddenFromStore}))
+  }
   return <Shell categoryView={categoryView} received={props.received}>
     <div className="ot-title"><h1>{categoryView ? 'Kategorije' : 'Proizvodi'}</h1>
-      <button className="primary" onClick={() => edit({ selected: category ? [category] : [] })}>
+      <button className="primary" disabled={busy} onClick={() => edit({ selected: category ? [category] : [] })}>
         <Glyph name="plus"/>{categoryView ? 'Dodaj kategoriju' : 'Dodaj proizvod'}</button>
     </div>
     {categoryView ? <>
@@ -119,9 +142,9 @@ export function Catalog(props: Props) {
       </div>
     </> : <>
       <div className="ot-tabs">
-        {['Svi proizvodi','Objavljeni','Nacrti'].map((t,i) =>
+        {['Svi proizvodi','Vidljivi','Sakriveni','Nacrti'].map((t,i) =>
           <button aria-pressed={tab === i} key={t} onClick={() => { switchTab(i); reset() }}>
-            {t}<b>{[matches.length, live, matches.length-live][i]}</b></button>)}
+            {t}<b>{i ? matches.filter(p=>group(p)===i).length : matches.length}</b></button>)}
       </div>
       <div className="ot-controls">
         <div className="ot-search"><Glyph name="search"/><input type="search" placeholder="Pretraži po nazivu ili šifri" value={query} onChange={e => { search(e.target.value); reset() }}/></div>
@@ -134,28 +157,34 @@ export function Catalog(props: Props) {
           <option value="cheap">Najniža cena</option><option value="expensive">Najviša cena</option>
         </select><Glyph name="down"/></div>
       </div>
-      {selected.length > 0 && <div className="ot-selection">Označeno {selected.length}
-        <button onClick={() => organize(true)}><Glyph name="grid"/>Razvrstaj</button>
-        <button aria-label="Poništi izbor" onClick={() => select([])}><Glyph name="close"/></button>
+      {selected.length > 0 && <div className="ot-selection"><strong>Označeno ({chosen.length})</strong>
+        <button disabled={busy} onClick={() => organize(true)}><Glyph name="grid"/>Razvrstaj</button>
+        <button disabled={busy} onClick={()=>request('enable',chosen,true)}>Dostupno</button>
+        <button disabled={busy} onClick={()=>request('disable',chosen,true)}>Nedostupno</button>
+        <button disabled={busy} className="ot-remove" onClick={()=>request('delete',chosen,true)}><Glyph name="trash"/>Obriši</button>
+        <button disabled={busy} aria-label="Poništi izbor" onClick={() => select([])}><Glyph name="close"/></button>
       </div>}
-      <div className="ot-table">
+      {feedback}
+      <div className="ot-table" aria-busy={busy}>
         <div className="ot-row ot-head">
           <input type="checkbox" checked={all} aria-label="Označi stranicu" disabled={!visible.length}
             onChange={() => select(all ? selected.filter(id => !visible.some(p => p.id === id)) : [...new Set([...selected,...visible.map(p => p.id)])])}/>
-          <span>Proizvod</span><span>Kategorije</span><span>Cena</span><span>Status</span><span>Radnje</span>
+          <span>Proizvod</span><span>Kategorije</span><span>Cena</span><span>Dostupnost</span><span>Na sajtu</span><span>Radnje</span>
         </div>
         {visible.map(p => <div className={'ot-row' + (selected.includes(p.id) ? ' chosen' : '')} key={p.id}>
           <input type="checkbox" checked={selected.includes(p.id)} aria-label={'Označi ' + p.title} onChange={() => select(toggle(selected,p.id))}/>
-          <button className="ot-name" onClick={() => edit({item:p})}>
+          <button className="ot-name" disabled={busy} onClick={() => edit({item:p})}>
             <span><Picture photo={shelf.photos.get(idOf(p.image))}/></span>
-            <strong>{p.title || 'Bez naziva'}<small>{p.sku || 'Bez šifre'}</small></strong>
+            <strong>{p.title || 'Bez naziva'}<small>{p.sku || 'Bez šifre'}</small>
+              {!published(p) && live.has(p.id) && <small className="ot-pending">Izmene u nacrtu</small>}</strong>
           </button>
           <div className="ot-tags">{idsOf(p).map(id => <span key={id}>{labels.get(id) || 'Bez naziva'}</span>)}</div>
           <strong>{p.price ? p.price.toLocaleString('sr-Latn-RS') + ' RSD' : '—'}</strong>
-          <Status live={published(p)}/>
+          <QuickControls item={{...p,...live.get(p.id)}} busy={busy} request={request} hasPublicVersion={live.has(p.id)}/>
           <div className="ot-actions">
-            <button title={'Kopiraj ' + p.title} aria-label={'Kopiraj ' + p.title} onClick={() => edit({item:p,copy:true})}><Glyph name="copy"/></button>
-            <button title={'Uredi ' + p.title} aria-label={'Uredi ' + p.title} onClick={() => edit({item:p})}><Glyph name="edit"/></button>
+            <button disabled={busy} title={'Kopiraj ' + p.title} aria-label={'Kopiraj ' + p.title} onClick={() => edit({item:p,copy:true})}><Glyph name="copy"/></button>
+            <button disabled={busy} title={'Uredi ' + p.title} aria-label={'Uredi ' + p.title} onClick={() => edit({item:p})}><Glyph name="edit"/></button>
+            <button disabled={busy} className="ot-remove" title={'Obriši '+p.title} aria-label={'Obriši '+p.title} onClick={()=>request('delete',[p])}><Glyph name="trash"/></button>
           </div>
         </div>)}
         {!visible.length && <div className="ot-empty">Nema proizvoda u ovom prikazu.<button onClick={clear}>Poništi filtere</button></div>}
@@ -173,8 +202,8 @@ export function Catalog(props: Props) {
         if (categoryView) shelf.addCategory(doc)
         else update(doc as Product)
         if (!editor.item || editor.copy) clear()
-        if (!published(doc) && !categoryView) { switchTab(2); reset() }
-        else if (tab === 2) { switchTab(1); reset() }
+        if (!published(doc) && !categoryView && !live.has(doc.id)) { switchTab(3); reset() }
+        else if (tab && published(doc) && !categoryView) { switchTab((doc as Product).hiddenFromStore ? 2 : 1); reset() }
         notify(doc.title + (published(doc) ? ' — objavljeno' : ' — sačuvan nacrt'))
         resetForm(n => n + 1)
         edit(next ? { selected: idsOf(doc as Product) } : undefined)

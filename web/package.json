@@ -16,6 +16,7 @@
     "migrate": "payload migrate",
     "seed": "tsx scripts/seed.ts",
     "test:catalog": "tsx scripts/check-catalog.ts",
+    "test:product-actions": "tsx scripts/check-product-actions.ts",
     "test:listing": "tsx scripts/check-listing.ts",
     "test:orders": "tsx scripts/check-orders.ts",
     "test:mail": "tsx scripts/check-mail.ts",
