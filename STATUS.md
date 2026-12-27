@@ -1,5 +1,18 @@
 # Stanje projekta
 
+## 27. decembar 2026. | Probna prodavnica radi na Vercelu
+
+- [Prodavnica](https://web-seven-bice-96.vercel.app/) i [panel](https://web-seven-bice-96.vercel.app/admin) su na Vercel projektu `krejzigarbu/web`. Grana `main` pokreće Production na test adresi. Postojeća prodavnica i DNS nisu menjani. Ne uključivati stvarne porudžbine ni imejlove.
+- Commit `0246bdb` povezao je Payload sa Vercel Blob skladištem. Neon Free baza `neon-coral-window` ima 10 migracija, 9 probnih proizvoda, 3 kategorije, 6 članaka i 10 slika. Lokalno je primenjena migracija `20261227_110717_vercel_media`. Privremeni `OT_INITIAL_PASSWORD` je uklonjen uz odobrenje korisnika. Redovni build preskače unos podataka. [Uputstvo](web/README.md#probni-sajt-na-vercelu).
+- Prošli su TypeScript, ESLint, lokalni `test:orders -- --preview` na portu 3101, `test:mail` i Vercel build. Provereni su prijava, odjava, pristup artiklima i porudžbinama, zabrana anonimnog čitanja porudžbina i svih deset fotografija. U pregledaču je proveren zbir 5.900 + 500 RSD i besplatna dostava za 11.800 RSD. Na Vercelu nije poslata porudžbina.
+- Sledeće je pregledati probni sajt sa klijentom i proveriti unos sopstvenog artikla i fotografije u panelu. Posebni Preview deployi drugih grana nisu podešeni za testiranje. Tarifa, domen, slanje imejlova i prava na materijale za stvarnu prodaju ostaju otvoreni.
+
+## 27. decembar 2026. | Vercel i test baza
+
+- Prvi GitHub prenos je potvrđen. Lokalni i udaljeni `main` su na `0ba0590` sa 283 fajla. [Vercel log](https://vercel.com/krejzigarbu/web/A6ukfgdcJRBYHXt9pTSQDgP8qoM9) za projekat `web` pokazuje da je posle kompilacije i TypeScripta prilikom obrade `/api/checkout` i `/api/indeks` zaustavljena provera promenljivih `DATABASE_URL` i `PAYLOAD_SECRET`.
+- Provera na izdvojenoj kopiji `web/` iz istog commita uz `npm.cmd ci` reprodukovala je grešku bez lokalnih podešavanja. Sa lokalnim podešavanjima `npm.cmd run build` je prošao bez izmene aplikacije. Provereno je i da izostavljanje bilo koje od dve promenljive prekida učitavanje konfiguracije.
+- Za test je odabran Neon Free. Za novu bazu potrebne su migracije, a postojeći `npm.cmd run seed` je ograničen na lokalnu bazu. Pre javnog pristupa obezbediti administratorski nalog, zaštitu test okruženja i trajno skladište fotografija. Potvrditi probnu tarifu `DELIVERY_RSD` i zadržati `ORDER_EMAIL_MODE=preview`. Postojeća prodavnica i DNS nisu menjani.
+
 ## 27. decembar 2026. | Prvi prenos na GitHub
 
 - Po odluci korisnika, [krejzigarbu/ostrica-tradicije.com](https://github.com/krejzigarbu/ostrica-tradicije.com) ostaje javan. Na grani `main` prvi commit `ead58ab` sadrži aplikaciju, migracije i deset slika za `npm.cmd run seed`. Drugi dodaje dokumentaciju, prototipove i prateće materijale. U `.gitattributes` PDF je označen kao binarni fajl.

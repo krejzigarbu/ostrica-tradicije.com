@@ -10,6 +10,8 @@ Probni sajt koristi `OT_DEMO=1`, `ORDER_EMAIL_MODE=preview` i `DELIVERY_RSD=500`
 
 Pri prvom pokretanju na novoj, izdvojenoj test bazi, privremena tajna `OT_INITIAL_PASSWORD` aktivira `scripts/prepare-vercel.ts` pre izgradnje. Potrebni su direktna Neon veza `DATABASE_URL_UNPOOLED`, odgovarajuća veza `DATABASE_URL` i uključeni fajlovi izvan korena aplikacije zbog slika iz `docs/dizajn/assets`. Skripta primenjuje migracije, pravi prvog probnog administratora ako korisnici ne postoje i dodaje probni katalog. Ne menja postojeću lozinku. Posle uspešne provere ukloniti privremenu promenljivu i ponoviti deploy. Redovan build bez ove promenljive ne pokreće migracije ili probni unos. Buduće migracije primeniti zasebno na odgovarajuću bazu pre puštanja promene.
 
+Za proveru redovnog deploya otvoriti [probnu prodavnicu](https://web-seven-bice-96.vercel.app/) i [administraciju](https://web-seven-bice-96.vercel.app/admin). Proveriti slike, obračun korpe i prijavu. Podaci za prijavu se čuvaju izvan repozitorijuma. Vercel Preview za druge grane zahteva zasebna podešavanja.
+
 ## Pokretanje na ovom računaru
 
 Za prvi pregled server je pokrenut u pozadini na ovom računaru. Ako se stranica već otvara, nije potrebno pokretati drugu instancu. Posle ponovnog pokretanja Windowsa u PowerShell-u iz korena projekta pokrenuti sledeće komande.
