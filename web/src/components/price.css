@@ -1,0 +1,16 @@
+.sale-price {
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:1px .55em;
+  font-variant-numeric:tabular-nums;
+}
+.sale-price ins {color:#ff804d;text-decoration:none;white-space:nowrap}
+.sale-price del {color:#b2b4ba;font-size:max(12px,.77em);font-weight:500;letter-spacing:0;white-space:nowrap}
+.cart-cost .sale-price,.ot-row .sale-price {display:flex;flex-direction:column;align-items:inherit}
+.cart-cost .sale-price {align-items:flex-end}
+.product .sale-price {display:flex}
+.product strong:has(.sale-price) + .catalog-stock {margin:4px 0 0}
+@media (min-width:721px) {
+  .cards:not(.as-list .cards) .product .sale-price {padding-right:42px}
+}

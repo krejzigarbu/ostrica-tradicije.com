@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { Icon, Picture, price } from './common'
+import { Icon, Picture, price, ProductPrice } from './common'
 import { freeAbove, type CartItem, type Quote } from '@/commerce/model'
 
 type Basket = {items:CartItem[],key:string}
@@ -131,7 +131,7 @@ export function CartSummary({checkout=false}:{checkout?:boolean}) {
           </div>
           <div className="cart-cost">
             <button type="button" disabled={sending || pending} aria-label={'Ukloni '+line.title} onClick={()=>change(line.id,0)}><Icon name="close"/></button>
-            <strong>{line.available ? price(line.price*line.quantity) : '—'}</strong>
+            <strong>{line.available ? <ProductPrice item={line} quantity={line.quantity}/> : '—'}</strong>
           </div>
         </div>)}
       </div>

@@ -17,6 +17,8 @@
 .ot-panel dialog label :is(input:not([type=checkbox]),textarea) {margin-top:8px}
 .ot-panel textarea {resize:vertical;min-height:80px}
 .ot-pair {display:grid; grid-template-columns:1.7fr 1fr;gap:16px}
+.ot-prices {grid-template-columns:1fr 1fr}
+#ot-sale-help {display:flex;gap:5px 12px;flex-wrap:wrap;align-items:center;margin-top:8px;color:var(--sub);font-size:12px}
 .ot-panel .ot-link {color:#ff814e; padding:0;font-size:13px;gap:4px}
 .ot-chips button {border:1px solid #393a3f; border-radius:20px; padding:8px 13px; font-weight:600; font-size:13px}
 .ot-chips [aria-pressed=true] {border-color:#ff692e;background:#ff612a14;color:#ff885a}

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { article, articles } from '@/catalog'
-import { Icon, Picture, price } from '@/components/common'
+import { Icon, Picture, ProductPrice } from '@/components/common'
 import { Add, Cards, Heart } from '@/components/Store'
 import { GuideCards, guideUrl, origin } from '../Guides'
 import { Reading } from '../Reading'
@@ -73,7 +73,7 @@ export default async function Post({params}:Props) {
         <div>
           <small>{first.categories[0]?.title}</small>
           <h3><Link href={'/noz/'+first.slug}>{first.title} <Icon name="up"/></Link></h3>
-          <strong>{price(first.price)}</strong>
+          <strong><ProductPrice item={first}/></strong>
           <div className="actions"><Add item={first}/><Heart item={first}/></div>
         </div>
       </div> : <Cards items={p.relatedProducts}/>}

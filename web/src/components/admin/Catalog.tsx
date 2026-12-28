@@ -3,6 +3,8 @@
 import { useState, useEffect, type ReactNode } from 'react'
 import Link from 'next/link'
 import type { Category, Product } from '@/payload-types'
+import { prices } from '@/commerce/pricing'
+import { ProductPrice } from '../common'
 import { Logo } from '../Brand'
 import { Editor, type Edit } from './Editor'
 import { Glyph, Picture, Status } from './Parts'
@@ -100,8 +102,8 @@ export function Catalog(props: Props) {
   const group = (p:Product) => !live.has(p.id) ? 3 : live.get(p.id)?.hiddenFromStore ? 2 : 1
   const sorted = matches.filter(p => !tab || tab === group(p)).sort((a,b) => {
     if (sort === 'name') return (a.title || '').localeCompare(b.title || '', 'sr-Latn')
-    if (sort === 'cheap') return (a.price || 0) - (b.price || 0)
-    if (sort === 'expensive') return (b.price || 0) - (a.price || 0)
+    if (sort === 'cheap') return (prices(a).price || 0) - (prices(b).price || 0)
+    if (sort === 'expensive') return (prices(b).price || 0) - (prices(a).price || 0)
     // Server već vraća poslednje izmene prve. Red ostaje na mestu dok korisnik menja prekidače.
     return 0
   })
@@ -180,7 +182,7 @@ export function Catalog(props: Props) {
               {!published(p) && live.has(p.id) && <small className="ot-pending">Izmene u nacrtu</small>}</strong>
           </button>
           <div className="ot-tags">{idsOf(p).map(id => <span key={id}>{labels.get(id) || 'Bez naziva'}</span>)}</div>
-          <strong>{p.price ? p.price.toLocaleString('sr-Latn-RS') + ' RSD' : '—'}</strong>
+          <strong>{p.price ? <ProductPrice item={prices(p)}/> : '—'}</strong>
           <QuickControls item={{...p,...live.get(p.id)}} busy={busy} request={request} hasPublicVersion={live.has(p.id)}/>
           <div className="ot-actions">
             <button disabled={busy} title={'Kopiraj ' + p.title} aria-label={'Kopiraj ' + p.title} onClick={() => edit({item:p,copy:true})}><Glyph name="copy"/></button>

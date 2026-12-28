@@ -1,8 +1,11 @@
-import type { Access, CollectionConfig, Field } from 'payload'
+import type { Access, CollectionConfig, Field, NumberFieldSingleValidation } from 'payload'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
+import { validateSalePrice } from '../commerce/pricing'
 
 const staff: Access = ({ req }) => Boolean(req.user)
+const validateSale: NumberFieldSingleValidation = (value, { siblingData }) =>
+  validateSalePrice(value, (siblingData as {price:number}).price)
 const published: Access = ({ req }) => req.user ? true : { _status: { equals: 'published' } }
 const privateAccess = { create: staff, read: staff, update: staff, delete: staff }
 const editorial = {
@@ -56,13 +59,17 @@ export const Products: CollectionConfig = {
     },
   },
   admin:{useAsTitle:'title', group:'Prodavnica',listSearchableFields:['title','sku'],
-    defaultColumns:['title','image','sku','price','categories','_status']},
+    defaultColumns:['title','image','sku','price','salePrice','categories','_status']},
   fields:[
     title,
     {type:'row',fields:[
-      {name:'price',type:'number',label:'Cena u RSD',required:true,min:1,
+      {name:'price',type:'number',label:'Redovna cena u RSD',required:true,min:1,
         validate: (value: number | null | undefined) =>
           (Number.isSafeInteger(value) && Number(value)>0) || 'Unesi pozitivan ceo iznos u dinarima.'},
+      {name:'salePrice',type:'number',label:'Akcijska cena u RSD',min:1,
+        admin:{description:'Za završetak akcije obriši iznos i objavi izmene.'},
+        validate:validateSale,
+        hooks:{beforeDuplicate:[()=>null]}},
       {name:'sku',type:'text',label:'Šifra',unique:true,required:true,
         hooks:{beforeValidate:[({value})=>value || 'OT-'+randomUUID().slice(0,8).toUpperCase()],
           beforeDuplicate:[()=> 'OT-'+randomUUID().slice(0,8).toUpperCase()]}},

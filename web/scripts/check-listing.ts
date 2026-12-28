@@ -5,7 +5,7 @@ import { localPayload } from './local'
 const payload = await localPayload()
 const ids: number[] = []
 const prefix = 'proba-' + randomUUID()
-const base = 'http://127.0.0.1:3100'
+const base = process.argv.includes('--preview') ? 'http://127.0.0.1:3101' : 'http://127.0.0.1:3100'
 
 async function read(path: string, status = 200) {
   const response = await fetch(base + path)
@@ -38,6 +38,9 @@ try {
   assert(page2.includes('rel="canonical"') && page2.includes(second.replaceAll('&','&amp;')))
   await read(first + '&page=3',404)
   assert.deepEqual(links(await read('/proizvodi?q=' + prefix + '&od=4014&sort=jeftinije')),[prefix + '-14'])
+  await payload.update({collection:'products',id:ids[12],data:{salePrice:3500,_status:'published'}})
+  assert.deepEqual(links(await read(path+'?q='+prefix+'&do=4001&sort=jeftinije')),[prefix+'-13',prefix+'-1'])
+  assert.deepEqual(links(await read('/proizvodi?q='+prefix+'&od=4013&sort=skuplje')),[prefix+'-14'])
   console.log('OK — pretraga, raspon cena, dostupnost, redosled, dve stranice, linkovi, 404 i nacrt.')
 } finally {
   try {

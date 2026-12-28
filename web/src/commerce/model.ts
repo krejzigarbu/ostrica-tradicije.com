@@ -1,8 +1,9 @@
 import type { Photo } from '../catalog'
+import type { Prices } from './pricing'
 
 export type CartItem = { id: number, quantity: number }
-export type QuotedLine = CartItem & {
-  title: string, sku: string, slug: string, price: number, image: Photo, available: boolean
+export type QuotedLine = CartItem & Prices & {
+  title: string, sku: string, slug: string, image: Photo, available: boolean
 }
 export type Quote = {
   lines: QuotedLine[], subtotal: number, shipping: number, total: number,

@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react'
 import type { Product } from '@/payload-types'
+import { validateSalePrice } from '@/commerce/pricing'
 import { Glyph, Modal } from './Parts'
 import { Photos } from './Photos'
 import { idOf, idsOf, message, published, save, toggle, type Entry, type Shelf } from './data'
@@ -13,6 +14,7 @@ export function Editor({ item, copy, selected, product, shelf, close, done }: Pr
   const collection = product ? 'products' : 'categories'
   const heading = copy ? 'Kopija proizvoda' : original ? (product ? 'Uredi proizvod' : 'Uredi kategoriju') : (product ? 'Novi proizvod' : 'Nova kategorija')
   const [title, setTitle] = useState((item?.title || '') + (copy ? ' – kopija' : ''))
+  const [sale, setSale] = useState(copy ? '' : String(source?.salePrice ?? ''))
   const [categoryIds, choose] = useState(selected || (source ? idsOf(source) : []))
   const [photos, setPhotos] = useState([...new Set([...(item?.image ? [idOf(item.image)] : []), ...(source?.gallery || []).map(idOf)])])
   const [creating, setCreating] = useState(false)
@@ -29,8 +31,14 @@ export function Editor({ item, copy, selected, product, shelf, close, done }: Pr
     const fields = new FormData(form.current!)
     const read = (key: string) => String(fields.get(key) || '').trim()
     const price = Number(read('price'))
+    const salePrice = sale === '' ? null : Number(sale)
     if (!title.trim()) return setError('Unesi naziv za ' + (product ? 'proizvod.' : 'kategoriju.'))
+    if (product && [read('price'),sale].some(value => value && !/^\d+$/.test(value))) {
+      return setError('Cene unesi samo ciframa, bez tačaka i zareza. Na primer, 8900.')
+    }
     if ((read('price') || (!draft && product)) && !(Number.isSafeInteger(price) && price > 0)) return setError('Unesi cenu u celim dinarima veću od nule.')
+    const validSale = validateSalePrice(salePrice, price)
+    if (validSale !== true) return setError(validSale)
     if (!draft && product && !categoryIds.length) return setError('Izaberi bar jednu kategoriju.')
     if (!draft && product && !categoryIds.some(id => shelf.categories.some(c => c.id === id && published(c)))) return setError('Izaberi bar jednu objavljenu kategoriju.')
     if (!draft && !photos.length) return setError('Dodaj naslovnu fotografiju.')
@@ -39,7 +47,7 @@ export function Editor({ item, copy, selected, product, shelf, close, done }: Pr
     const data = {
       title: title.trim(), description: read('description'), image: photos[0] || null,
       slug: read('slug'), seoTitle: read('seoTitle'), seoDescription: read('seoDescription'),
-      ...(product && { categories: categoryIds, price: price || null, gallery: photos.slice(1),
+      ...(product && { categories: categoryIds, price: price || null, salePrice, gallery: photos.slice(1),
         sku: read('sku'), available: fields.has('available'), featureRank: Number(read('featureRank')) || null }),
     }
     setBusy(true)
@@ -53,12 +61,21 @@ export function Editor({ item, copy, selected, product, shelf, close, done }: Pr
       onSubmit={e => { e.preventDefault(); void submit(true) }}>
       <div className="ot-scroll">
         <fieldset disabled={busy}>
-          <div className={product ? 'ot-pair' : ''}>
-            <label>Naziv {product ? 'proizvoda' : 'kategorije'}
-              <input name="title" value={title} onChange={e => setTitle(e.target.value)} placeholder={product ? 'Npr. Crni Greben' : 'Npr. Lovački noževi'}/>
-            </label>
-            {product && <label>Cena u RSD<input name="price" type="number" inputMode="numeric" min="1" placeholder="0" defaultValue={source?.price ?? ''}/></label>}
-          </div>
+          <label>Naziv {product ? 'proizvoda' : 'kategorije'}
+            <input name="title" value={title} onChange={e => setTitle(e.target.value)} placeholder={product ? 'Npr. Crni Greben' : 'Npr. Lovački noževi'}/>
+          </label>
+          {product && <section>
+            <div className="ot-pair ot-prices">
+              <label>Redovna cena u RSD<input name="price" type="number" inputMode="numeric" min="1" placeholder="0" defaultValue={source?.price ?? ''}/></label>
+              <label>Akcijska cena u RSD<input name="salePrice" inputMode="numeric" placeholder="Bez akcije"
+                value={sale} onChange={e => setSale(e.target.value.trim())} aria-describedby="ot-sale-help"/></label>
+            </div>
+            <div id="ot-sale-help">
+              {sale ? <>Redovna cena će biti precrtana.
+                <button className="ot-link" type="button" onClick={() => { dirty.current = true; setSale(''); setError('') }}>Ukloni akciju</button>
+              </> : 'Za akciju unesi nižu cenu. Ostavi prazno za prodaju po redovnoj ceni.'}
+            </div>
+          </section>}
           {product && <section>
             <div className="ot-label">Kategorije<button className="ot-link" type="button" onClick={() => setCreating(true)}><Glyph name="plus"/>Nova kategorija</button></div>
             <div className="ot-chips">

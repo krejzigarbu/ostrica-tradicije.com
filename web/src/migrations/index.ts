@@ -9,6 +9,7 @@ import * as migration_20261221_155409_faq from './20261221_155409_faq';
 import * as migration_20261226_233600_order_mail from './20261226_233600_order_mail';
 import * as migration_20261227_110717_vercel_media from './20261227_110717_vercel_media';
 import * as migration_20261227_121722_product_visibility from './20261227_121722_product_visibility';
+import * as migration_20261228_224725_product_sale_price from './20261228_224725_product_sale_price';
 
 export const migrations = [
   {
@@ -64,6 +65,11 @@ export const migrations = [
   {
     up: migration_20261227_121722_product_visibility.up,
     down: migration_20261227_121722_product_visibility.down,
-    name: '20261227_121722_product_visibility'
+    name: '20261227_121722_product_visibility',
+  },
+  {
+    up: migration_20261228_224725_product_sale_price.up,
+    down: migration_20261228_224725_product_sale_price.down,
+    name: '20261228_224725_product_sale_price'
   },
 ];

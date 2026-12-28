@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { localPayload } from './local'
 
 const payload=await localPayload()
+const origin=process.argv.includes('--preview') ? 'http://127.0.0.1:3101' : 'http://127.0.0.1:3100'
 const slug='test-'+randomUUID()
 let id:number|undefined
 const publicData=async()=> (await payload.find({
@@ -12,14 +13,18 @@ const visible=async()=> (await payload.find({
   collection:'products',where:{and:[{slug:{equals:slug}},{featureRank:{greater_than:0}}]},
   depth:0,overrideAccess:false,draft:false
 })).docs
-async function checkPages(amount:number){
+async function checkPages(amount:number,regular?:number){
   if (!process.argv.includes('--http')) return
   const expected=amount.toLocaleString('sr-Latn-RS')+' RSD'
   for (const route of ['/', '/noz/'+slug, '/kategorije/'+categorySlug]) {
-    const response=await fetch('http://127.0.0.1:3100'+route)
+    const response=await fetch(origin+route)
     assert.equal(response.status,200)
     const html=(await response.text()).split('<script>self.__next_f')[0]
     assert(html.includes('Test čuvanja cene') && html.includes(expected),route+' nema ažurnu cenu.')
+    if (regular) {
+      assert(html.includes('>'+expected+'</ins>'),route)
+      assert(html.includes('>'+regular.toLocaleString('sr-Latn-RS')+' RSD</del>'),route)
+    }
     if (route === '/noz/' + slug) {
       assert(html.includes('class="model-gallery"') && html.includes('class="model-buy"'))
       assert(html.includes('data-available="true"'))
@@ -41,7 +46,7 @@ try {
   }})
   id=draft.id
   assert.equal((await publicData()).length,0,'Nacrt ne sme biti javan')
-  const url = 'http://127.0.0.1:3100/noz/' + slug
+  const url = origin+'/noz/' + slug
   if (process.argv.includes('--http')) {
     const response = await fetch(url)
     assert.equal(response.status,404,'Nacrt ima javnu stranicu.')
@@ -52,6 +57,19 @@ try {
   await checkPages(9800)
   await payload.update({collection:'products',user,overrideAccess:false,id,data:{price:10500,_status:'published'}})
   assert.equal((await visible())[0]?.price,10500)
+  await checkPages(10500)
+  const publish = (data:{salePrice?:number|null,price?:number}) =>
+    payload.update({collection:'products',user,overrideAccess:false,id:draft.id,data:{...data,_status:'published'}})
+  for (const salePrice of [-1,0,9500.5,10500,11000]) {
+    await assert.rejects(publish({salePrice}),{name:'ValidationError'})
+  }
+  await publish({salePrice:8900})
+  await assert.rejects(publish({price:8900}),{name:'ValidationError'})
+  assert.equal((await visible())[0]?.price,10500)
+  assert.equal((await visible())[0]?.salePrice,8900)
+  await checkPages(8900,10500)
+  await publish({salePrice:null})
+  assert.equal((await visible())[0]?.salePrice,null)
   await checkPages(10500)
   await payload.update({collection:'products',user,overrideAccess:false,id,data:{featureRank:null,_status:'published'}})
   assert.equal((await visible()).length,0)

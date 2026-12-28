@@ -145,6 +145,10 @@ export interface Product {
   id: number;
   title: string;
   price: number;
+  /**
+   * Za završetak akcije obriši iznos i objavi izmene.
+   */
+  salePrice?: number | null;
   sku: string;
   categories: (number | Category)[];
   image: number | Media;
@@ -434,6 +438,7 @@ export interface PayloadMigration {
 export interface ProductsSelect<T extends boolean = true> {
   title?: T;
   price?: T;
+  salePrice?: T;
   sku?: T;
   categories?: T;
   image?: T;

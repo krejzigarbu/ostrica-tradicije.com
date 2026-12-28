@@ -1,5 +1,7 @@
 import Image from 'next/image'
 import type { Photo } from '@/catalog'
+import type { Prices } from '@/commerce/pricing'
+import './price.css'
 
 const paths={
  clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l3 2',
@@ -24,6 +26,16 @@ export function Picture({photo,className='',priority=false}:{photo:Photo,classNa
  return photo?<Image className={className} src={photo.src} alt={photo.alt} width={photo.width || 1200} height={photo.height || 800} unoptimized loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'auto'}/>:null
 }
 export const price=(amount:number)=>amount.toLocaleString('sr-Latn-RS')+' RSD'
+
+export function ProductPrice({item, quantity=1}: {item: Prices, quantity?: number}) {
+  const current = price(item.price * quantity)
+  if (!item.regularPrice) return current
+  const regular = price(item.regularPrice * quantity)
+  return <span className="sale-price">
+    <ins aria-label={'Akcijska cena '+current}>{current}</ins>
+    <del aria-label={'Redovna cena '+regular}>{regular}</del>
+  </span>
+}
 
 export function BladeDrawing({ className }: { className: string }) {
   return <svg className={className} aria-hidden="true" viewBox="0 0 560 134" fill="none"

@@ -3,6 +3,7 @@ import type { Payload } from 'payload'
 import type { CartItem, Customer, Quote } from './model'
 import { orderEmails } from './order-email'
 import { freeAbove, validPhone } from './model'
+import { prices } from './pricing'
 
 export class InputError extends Error {}
 const hash = (value:unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex')
@@ -58,7 +59,7 @@ export async function quote(payload:Payload, items:CartItem[]):Promise<Quote> {
     const media = p?.image
     return {
       id,quantity,available:!!p && p.available !== false,title:p?.title || 'Proizvod više nije u ponudi',
-      sku:p?.sku || '',slug:p?.slug || '',price:p?.price || 0,
+      sku:p?.sku || '',slug:p?.slug || '',...prices(p ?? {price:0}),
       image:media && typeof media === 'object' && media.url
         ? {src:media.url,alt:media.alt,width:media.width,height:media.height} : null,
     }

@@ -3,6 +3,7 @@ import { getPayload, type Where } from 'payload'
 import config from '@payload-config'
 import type { Media, Product } from './payload-types'
 import type { CatalogOptions } from './catalog-options'
+import { prices } from './commerce/pricing'
 
 const client = cache(() => getPayload({config}))
 export const contact = cache(async () => {
@@ -31,7 +32,7 @@ function image(media:number | Media) {
     ? {src:media.url,alt:media.alt,width:media.width,height:media.height} : null
 }
 function model(p:Product){
-  return { id:p.id,slug:p.slug,title:p.title,price:p.price,image:image(p.image),available:p.available!==false,
+  return { id:p.id,slug:p.slug,title:p.title,...prices(p),image:image(p.image),available:p.available!==false,
     categories:p.categories.flatMap(c=>typeof c==='object'&& c ? [{id:c.id,slug:c.slug,title:c.title}]:[]),
     rank:p.featureRank,description:p.description,sku:p.sku,
     gallery:(p.gallery??[]).map(image),seoTitle:p.seoTitle,seoDescription:p.seoDescription }
@@ -129,12 +130,12 @@ export async function listing(options: CatalogOptions, category?: number) {
   // Build counts and sort from the same small projection. Only fetch photos for the current page.
   const {docs} = await db.find({
     ...publicQuery, collection:'products', where:visible, depth:0, pagination:false,
-    select:{ title:true, sku:true, categories:true, price:true, available:true, featureRank:true, createdAt:true },
+    select:{ title:true, sku:true, categories:true, price:true, salePrice:true, available:true, featureRank:true, createdAt:true },
   })
   const terms = normalize(options.q).split(/\s+/)
   const counts = new Map<number,number>()
   let ceiling = 1000
-  const matches = docs.filter(p => {
+  const matches = docs.map(p => ({...p, ...prices(p)})).filter(p => {
     ceiling = Math.max(ceiling, Math.ceil(p.price / 1000) * 1000)
     if (options.available && p.available === false) return false
     if (p.price < options.min || (options.max !== undefined && p.price > options.max)) return false

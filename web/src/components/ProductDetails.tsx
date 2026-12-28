@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type TouchEvent } from 'react'
 import Link from 'next/link'
 import type { Item, Photo } from '@/catalog'
 import { Add, Heart } from './Store'
-import { Picture, Icon, price } from './common'
+import { Picture, Icon, price, ProductPrice } from './common'
 
 type View = { photo: NonNullable<Photo>, focus?: string, label: string }
 const number = (n: number) => String(n).padStart(2, '0')
@@ -147,7 +147,7 @@ export function ProductOrder({item}: {item: Item}) {
   const total = price(item.price * amount)
   return <div className="model-order">
     <div className="model-price">
-      <strong>{price(item.price)}</strong>
+      <strong><ProductPrice item={item}/></strong>
       <span data-available={item.available}>{item.available ? 'Dostupno' : 'Trenutno nedostupno'}</span>
     </div>
     <div className="model-buy" ref={actions}>

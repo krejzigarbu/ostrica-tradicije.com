@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, MotionConfig } from 'motion/react'
 import type { Item } from '@/catalog'
-import { Icon, Picture, price } from './common'
+import { Icon, Picture, ProductPrice } from './common'
 import { CartContext, CartSummary, useBasket } from './Cart'
 import { Header, MobileMenu, ProductSearch } from './Header'
 import { Footer, type FooterInfo } from './Footer'
@@ -87,7 +87,7 @@ export function Gallery({items}:{items:Item[]}){
     <div className={'pitch'+(p.title.length>14?' long':'')}>
      <div className="kicker"><b className="mark"/>Izdvojeni model</div>
      <h1><span><b>{first}</b></span>{rest.length>0&&<> <span><b>{rest.join(' ')}</b></span></>}</h1>
-     <div className="price">{price(p.price)}</div>
+     <div className="price"><ProductPrice item={p}/></div>
      <div className="actions"><Link className="cta" href={'/noz/'+p.slug}>Pogledaj model <Icon name="arrow"/></Link><Heart item={p}/></div>
     </div>
    </div></div>
@@ -109,7 +109,7 @@ export function Cards({items,catalog=false}:{items:Item[],catalog?:boolean}){
    </div>
    <small>{p.categories[0]?.title}</small><h3>{p.title}</h3>
    {catalog && <div className="catalog-summary"><p>{p.description}</p>Šifra {p.sku}</div>}
-   <strong>{price(p.price)}</strong>
+   <strong><ProductPrice item={p}/></strong>
    {catalog ? <span className="catalog-stock" data-available={p.available}>{p.available?'Dostupno':'Nedostupno'}</span>
      : !p.available&&<small>Nedostupno</small>}</Link>
    <Heart item={p}/><Add item={p} quick/>
