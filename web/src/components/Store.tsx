@@ -95,7 +95,8 @@ export function Gallery({items}:{items:Item[]}){
     <button className="round" aria-label="Prethodni model" onClick={()=>move(-1)}><Icon name="back"/></button>
     <button className="round" aria-label="Sledeći model" onClick={()=>move(1)}><Icon name="arrow"/></button>
     <div className="progress"><strong>0{i+1}</strong><span><i style={{width:100/items.length+'%',transform:'translateX('+i*100+'%)'}}/></span>0{items.length}</div>
-   </div><div className="thumbs">{items.map((x,j)=><button key={x.id} aria-label={x.title} aria-pressed={j===i} onClick={()=>set(j)}><Picture photo={x.image}/></button>)}</div></div>}
+   </div><div className="thumbs">{items.map((x,j)=><button key={x.id} aria-label={x.title} aria-pressed={j===i}
+     onPointerEnter={event=>{if(event.pointerType==='mouse')set(j)}} onClick={()=>set(j)}><Picture photo={x.image}/></button>)}</div></div>}
    <dialog id="zoom" ref={zoom} aria-label={p.title} onClick={()=>zoom.current?.close()}><button className="round" aria-label="Zatvori"><Icon name="close"/></button><Picture photo={p.image}/></dialog>
  </section>
 }

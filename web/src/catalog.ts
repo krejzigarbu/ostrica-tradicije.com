@@ -45,7 +45,7 @@ export const products = cache(async()=>{
 })
 export const featured = cache(async()=>{
   const db=await client()
-  const result=await db.find({...publicQuery,collection:'products',sort:['featureRank','title'],limit:3,
+  const result=await db.find({...publicQuery,collection:'products',sort:['featureRank','title','id'],limit:3,
     where:{and:[visible,{featureRank:{greater_than:0}}]}})
   return result.docs.map(model)
 })

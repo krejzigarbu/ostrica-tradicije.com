@@ -1,0 +1,46 @@
+.ot-slider {max-width:1160px}
+.ot-slider h2 {font:750 19px/1.4 Manrope,sans-serif;text-transform:none}
+.ot-slider h2::before {display:none}
+.ot-slider p {margin:6px 0 18px;color:var(--sub)}
+.ot-slots {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}
+.ot-slots article {display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--card)}
+.ot-slots article[draggable=true] {cursor:grab}
+.ot-slots article[data-moving=true] {opacity:.5;border-color:var(--orange)}
+.ot-slot-name,.ot-slot-tools,.ot-publish {display:flex;align-items:center;gap:10px}
+.ot-slot-name {font-size:15px;font-weight:750;padding:13px 16px}
+.ot-slot-name b {color:#ff8052;font:500 19px Oswald,sans-serif}
+.ot-slots .ot-preview {display:block;text-align:left;padding:0;margin-bottom:auto}
+.ot-preview span {display:block;aspect-ratio:1.65;background:#0b0c0d;overflow:hidden}
+.ot-preview img {pointer-events:none}
+.ot-preview strong {padding:14px 16px;font-size:17px;display:block}
+.ot-slider strong,.ot-picker strong {overflow-wrap:anywhere}
+.ot-slider small,.ot-picker small {display:block;font:550 12px/1.6 Manrope,sans-serif;color:var(--sub);margin-top:3px}
+.ot-slot-tools {margin:0 12px;border-top:1px solid var(--line);padding:5px 0;gap:2px}
+.ot-slot-tools button {width:40px;height:42px}
+.ot-slot-tools button:first-child {color:#ff8b61;margin-right:auto;width:auto}
+.ot-slot-tools button:hover:not(:disabled) {background:#282a2e}
+.ot-slots .ot-choose {border:1px dashed #515359;margin:0 14px 14px;min-height:210px;flex:1;color:var(--sub)}
+.ot-slots .ot-choose:hover:not(:disabled) {border-color:var(--orange)}
+.ot-publish {justify-content:flex-end;flex-wrap:wrap}
+.ot-publish span {margin-right:auto;color:var(--sub)}
+.ot-picker-search {padding:20px 30px 0}
+.ot-panel .ot-picker {padding-top:14px}
+.ot-picker button {width:100%;justify-content:flex-start;text-align:left;border-bottom:1px solid var(--line);gap:14px;padding:12px 6px}
+.ot-picker button:hover:not(:disabled) {background:#222427}
+.ot-picker span {width:86px;height:60px;flex:none;border-radius:6px;overflow:hidden}
+.ot-picker strong {flex:1;min-width:0}
+.ot-picker b {font-size:12px;white-space:nowrap}
+@media(max-width:820px) {
+  .ot-slots {grid-template-columns:minmax(0,1fr);gap:12px;margin:15px 0}
+  .ot-slot-name {font-size:14px;padding:8px 12px}
+  .ot-slots .ot-preview {display:flex;align-items:center;justify-content:flex-start;padding:0 12px 8px}
+  .ot-preview span {width:32%;border-radius:6px;flex:none}
+  .ot-preview strong {font-size:14px;padding:0}
+  .ot-slot-tools {padding:0}
+  .ot-slot-tools svg {transform:rotate(90deg)}
+  .ot-slots .ot-choose {min-height:54px;margin:0 12px 12px}
+  .ot-publish span {width:100%}
+  .ot-picker-search {padding:16px 16px 0}
+  .ot-picker span {width:66px;height:50px}
+  .ot-picker button {gap:9px}
+}

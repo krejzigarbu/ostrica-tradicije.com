@@ -16,7 +16,7 @@ const size = 20
 const routes = '/admin/collections/'
 const replace = <T extends {id: number},>(items: T[], item: T) => [item, ...items.filter(x => x.id !== item.id)]
 
-export function Shell({ categoryView, orderView, received, children }: { categoryView?: boolean, orderView?: boolean, received?:number, children: ReactNode }) {
+export function Shell({ categoryView, orderView, homeView, received, children }: { categoryView?: boolean, orderView?: boolean, homeView?: boolean, received?:number, children: ReactNode }) {
   const [open, setOpen] = useState(false)
   return <div className="ot-panel" onKeyDown={e => { if (e.key === 'Escape') setOpen(false) }}>
     {open && <button className="ot-shade" onClick={() => setOpen(false)} aria-label="Zatvori meni" />}
@@ -24,12 +24,13 @@ export function Shell({ categoryView, orderView, received, children }: { categor
       <Link prefetch={false} className="ot-brand" href="/admin"><Logo/></Link>
       <nav>
         <small>Prodavnica</small>
-        <Link prefetch={false} aria-current={!categoryView && !orderView ? 'page' : undefined} href={routes + 'products'}><Glyph name="box"/>Proizvodi</Link>
+        <Link prefetch={false} aria-current={!categoryView && !orderView && !homeView ? 'page' : undefined} href={routes + 'products'}><Glyph name="box"/>Proizvodi</Link>
         <Link prefetch={false} aria-current={categoryView ? 'page' : undefined} href={routes + 'categories'}><Glyph name="grid"/>Kategorije</Link>
         <Link prefetch={false} aria-current={orderView ? 'page' : undefined} href={routes + 'orders'}><Glyph name="bag"/>Porudžbine
           {!!received && <b className="ot-inbox" title="Čekaju potvrdu">{received}</b>}
         </Link>
         <small>Sadržaj</small>
+        <Link prefetch={false} aria-current={homeView ? 'page' : undefined} href="/admin/naslovna"><Glyph name="home"/>Naslovna strana</Link>
         <Link prefetch={false} href={routes + 'media'}><Glyph name="photo"/>Fotografije</Link>
         <Link prefetch={false} href={routes + 'posts'}><Glyph name="text"/>Blog</Link>
         <Link prefetch={false} href="/admin/globals/about"><Glyph name="text"/>O nama</Link>
@@ -46,7 +47,7 @@ export function Shell({ categoryView, orderView, received, children }: { categor
     <main>
       <div className="ot-bar">
         <button aria-label="Otvori meni" aria-expanded={open} onClick={() => setOpen(true)}><Glyph name="menu"/></button>
-        <span>Prodavnica</span><Glyph name="next"/>{orderView ? 'Porudžbine' : categoryView ? 'Kategorije' : 'Proizvodi'}
+        <span>{homeView ? 'Sadržaj' : 'Prodavnica'}</span><Glyph name="next"/>{homeView ? 'Naslovna strana' : orderView ? 'Porudžbine' : categoryView ? 'Kategorije' : 'Proizvodi'}
         <a href="/" target="_blank" rel="noopener">Pogledaj sajt <Glyph name="external"/></a>
       </div>
       <div className="ot-body">{children}</div>

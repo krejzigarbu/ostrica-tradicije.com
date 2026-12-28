@@ -5,6 +5,8 @@ import { headers } from 'next/headers'
 import { getPayload } from 'payload'
 import { Catalog } from '@/components/admin/Catalog'
 import { OrderDesk } from '@/components/admin/OrderDesk'
+import { HomeSlider } from '@/components/admin/HomeSlider'
+import { sliderChoices } from '@/components/admin/slider'
 
 type Args = {
   params: Promise<{ segments: string[] }>
@@ -15,10 +17,17 @@ export const generateMetadata = ({ params, searchParams }: Args) =>
 
 export default async function Page({ params, searchParams }: Args) {
   const path = (await params).segments?.join('/') || ''
-  if (['', 'collections/products', 'collections/categories', 'collections/orders'].includes(path)) {
+  if (['', 'naslovna', 'collections/products', 'collections/categories', 'collections/orders'].includes(path)) {
     const payload = await getPayload({ config })
     const { user } = await payload.auth({ headers: await headers() })
     if (user?.collection === 'users') {
+      if (path === 'naslovna') {
+        const [choices, received] = await Promise.all([
+          sliderChoices(payload),
+          payload.count({collection:'orders',user,overrideAccess:false,where:{status:{equals:'received'}}}),
+        ])
+        return <HomeSlider choices={choices} received={received.totalDocs}/>
+      }
       if (path === 'collections/orders') {
         const {order} = await searchParams
         const reference = typeof order==='string' && /^OT-[A-F0-9]{8}$/.test(order) ? order : ''

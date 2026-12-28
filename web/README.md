@@ -42,7 +42,8 @@ Posle prijave na [administraciju](http://127.0.0.1:3100/admin) otvara se lista p
 - **Na sajtu** prikazuje trenutnu vidljivost. Klikni na oko uz „Vidljiv“ da proizvod skloniš iz ponude. U kartici **Sakriveni** klikni na precrtano oko da ga vratiš. Dostupnost ostaje ista. Novi nacrt prvo objavi kroz obrazac. Oznaka „Izmene u nacrtu“ znači da uz objavljen proizvod postoji noviji nacrt. Prekidači menjaju odgovarajuće podešavanje obe verzije bez objave teksta nacrta.
 - **Kanta** otvara potvrdu trajnog brisanja. Proveri naziv i šifru pre potvrde. Fotografije ostaju u biblioteci. Ako artikal može da se vrati u ponudu, koristi oko.
 - Označi više artikala pa izaberi **Dostupno**, **Nedostupno** ili **Obriši**. Pregledaj ceo spisak i potvrdi. Ako obrada stane, osveži stranicu pre novog pokušaja. Promene se čuvaju u grupama do deset proizvoda.
-- Za veliki prikaz proizvoda na početnoj u **Dodatnim podešavanjima** popuni **Redosled na početnoj**. Prvom istaknutom proizvodu dodeli broj 1 i objavi ga.
+- Za veliki slajder otvori **Sadržaj → [Naslovna strana](http://127.0.0.1:3100/admin/naslovna)**. Klikni **Izaberi nož** ili **Zameni**, potraži model po nazivu ili šifri i klikni na njega. U izboru su objavljeni i vidljivi proizvodi. Koristi strelice ili prevuci kartice za promenu redosleda. Klik na × uklanja nož iz slajdera. Na kraju klikni **Objavi izmene**.
+- Prvi izabrani nož se prikazuje pri otvaranju. Prelazak mišem preko male slike ili dodir menja prikaz. Ako je izabran samo jedan nož, nema malih slika za promenu. Prazan izbor uklanja slajder. Polje **Redosled na početnoj** u dodatnim podešavanjima proizvoda i dalje uređuje isti redosled.
 
 ## Blog
 
