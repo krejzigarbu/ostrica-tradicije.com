@@ -1,5 +1,11 @@
 # Stanje projekta
 
+## 29. decembar 2026. | Korpa i omiljeni na probnom Vercel sajtu
+
+- [Izmena na GitHubu](https://github.com/krejzigarbu/ostrica-tradicije.com/commit/122c27c12c6584847b6c8dd08bdfabbb26c01814) objavljena je sa grane `main` na [probnom sajtu](https://web-seven-bice-96.vercel.app/proizvodi). [Vercel je potvrdio objavu](https://vercel.com/krejzigarbu/web/GwMLwGnP4tvDWTMzUyLJ6nWPfCRA). Pregledač čuva samo oznake proizvoda, količine i ključ korpe. Server proverava dostupnost, cene i dostavu.
+- U Chrome-u na 1366 i 390 px provereni su obnova posle osvežavanja, navigacija, drugi tab i uklanjanje. Za Giant Mamba server je obračunao 5.500 RSD za jedan i 10.500 RSD za dva komada sa dostavom. Podmetnuta cena je odbačena, a neispravni zapisi i nepostojeći omiljeni proizvod uklonjeni. Na Vercelu nije poslata porudžbina niti je menjan katalog.
+- Lokalno su prošli TypeScript, ESLint bez `.local/`, `test:storage`, `test:orders` i `test:purchase` sa `--preview`. Bez lokalnog skladišta izmene traju do osvežavanja. Sledeće je proveriti na fizičkom telefonu i dopuniti tekst o omiljenima u politici privatnosti.
+
 ## 27. decembar 2026. | Probna prodavnica radi na Vercelu
 
 - [Prodavnica](https://web-seven-bice-96.vercel.app/) i [panel](https://web-seven-bice-96.vercel.app/admin) su na Vercel projektu `krejzigarbu/web`. Grana `main` pokreće Production na test adresi. Postojeća prodavnica i DNS nisu menjani. Ne uključivati stvarne porudžbine ni imejlove.
