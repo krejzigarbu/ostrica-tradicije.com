@@ -1,10 +1,16 @@
 # Stanje projekta
 
+## 29. decembar 2026. | Dopunjena politika privatnosti
+
+- Na [probnom sajtu](https://web-seven-bice-96.vercel.app/politika-privatnosti#pregledac) objavljen je odeljak „Korpa i omiljeni proizvodi u pregledaču“. Objašnjava šta ostaje u pregledaču, šta se šalje serveru, kako se brišu zapisi i šta se dešava posle poručivanja ili blokiranja čuvanja. [GitHub](https://github.com/krejzigarbu/ostrica-tradicije.com/commit/9e9de65ab6299f8454f0b8c6a34a4fbb2a7d545d) i [Vercel](https://vercel.com/krejzigarbu/web/VdhcaRGsVVnXtWbkCixM51uqRyf8).
+- Kopija `20261228T235156475Z` uspešno je probno vraćena. Migracija `20261228_235322_browser_privacy` primenjena je lokalno i na probnoj Neon bazi. Menja samo prethodni podrazumevani tekst polja `pregledac` i čuva uredničke izmene.
+- Prošli su TypeScript, ESLint za `policies.ts`, proba migracije u oba smera i provera sadržaja, veze i prikaza u Chrome-u na 320, 390 i 1366 px lokalno i na Vercelu. Pre prelaska na domen ostaju pregled politike sa prodavcem i provera na fizičkom telefonu.
+
 ## 29. decembar 2026. | Korpa i omiljeni na probnom Vercel sajtu
 
 - [Izmena na GitHubu](https://github.com/krejzigarbu/ostrica-tradicije.com/commit/122c27c12c6584847b6c8dd08bdfabbb26c01814) objavljena je sa grane `main` na [probnom sajtu](https://web-seven-bice-96.vercel.app/proizvodi). [Vercel je potvrdio objavu](https://vercel.com/krejzigarbu/web/GwMLwGnP4tvDWTMzUyLJ6nWPfCRA). Pregledač čuva samo oznake proizvoda, količine i ključ korpe. Server proverava dostupnost, cene i dostavu.
 - U Chrome-u na 1366 i 390 px provereni su obnova posle osvežavanja, navigacija, drugi tab i uklanjanje. Za Giant Mamba server je obračunao 5.500 RSD za jedan i 10.500 RSD za dva komada sa dostavom. Podmetnuta cena je odbačena, a neispravni zapisi i nepostojeći omiljeni proizvod uklonjeni. Na Vercelu nije poslata porudžbina niti je menjan katalog.
-- Lokalno su prošli TypeScript, ESLint bez `.local/`, `test:storage`, `test:orders` i `test:purchase` sa `--preview`. Bez lokalnog skladišta izmene traju do osvežavanja. Sledeće je proveriti na fizičkom telefonu i dopuniti tekst o omiljenima u politici privatnosti.
+- Lokalno su prošli TypeScript, ESLint bez `.local/`, `test:storage`, `test:orders` i `test:purchase` sa `--preview`. Bez lokalnog skladišta izmene traju do osvežavanja. Ostaje provera na fizičkom telefonu.
 
 ## 27. decembar 2026. | Probna prodavnica radi na Vercelu
 
