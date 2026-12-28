@@ -3,20 +3,21 @@ import { createContext, useContext, useLayoutEffect, useRef, useState, type Reac
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, MotionConfig } from 'motion/react'
-import type { Item } from '@/catalog'
+import type { Favorite, Item } from '@/catalog'
 import { Icon, Picture, ProductPrice } from './common'
 import { CartContext, CartSummary, useBasket } from './Cart'
 import { Header, MobileMenu, ProductSearch } from './Header'
 import { Footer, type FooterInfo } from './Footer'
 import { Directory } from './Directory'
+import { useFavorites } from './useFavorites'
 
 type Group=FooterInfo['groups'][number]
 type View='menu'|'search'|'cart'|'saved'|'directory'
 const titles:Record<View,string>={menu:'Meni',search:'Pretraga',cart:'Korpa',saved:'Omiljeni',directory:'Modeli i članci'}
-const Store=createContext<{add:(p:Item,quantity:number)=>void;save:(p:Item)=>void;saved:Item[]} | null>(null)
+const Store=createContext<{add:(p:Item,quantity:number)=>void;save:(p:Favorite)=>void;saved:{id:number}[]} | null>(null)
 
 export function Frame({groups,contacts,year,children}:FooterInfo & {children:ReactNode}){
- const [saved,setSaved]=useState<Item[]>([])
+ const {saved,save,warning,failed,retry}=useFavorites()
  const basket=useBasket()
  const [view,open]=useState<View|null>(null)
  const drawer=useRef<HTMLDialogElement>(null)
@@ -28,9 +29,6 @@ export function Frame({groups,contacts,year,children}:FooterInfo & {children:Rea
    panel.querySelector<HTMLElement>(view==='search'?'input':'button')?.focus({preventScroll:true})
    panel.scrollTo(0,0)
  },[view])
- function save(p:Item){
-  setSaved(list=>list.some(x=>x.id===p.id)?list.filter(x=>x.id!==p.id):[...list,p])
- }
  function add(item:Item,quantity:number){
    if (!item.available || !Number.isSafeInteger(quantity) || quantity < 1) return
    basket.add(item.id,quantity)
@@ -48,14 +46,23 @@ export function Frame({groups,contacts,year,children}:FooterInfo & {children:Rea
      <div className="panelHead"><h2>{titles[view]}</h2><button className="round" aria-label="Zatvori" onClick={close}><Icon name="close"/></button></div>
      {view==='directory'&&<Directory/>}
      {view==='search'&&<ProductSearch close={close}/>}
-     {view==='saved'&&(saved.length?saved.map(p=><div className="savedRow" key={p.id}><Link href={'/noz/'+p.slug} className="row"><Picture photo={p.image}/>{p.title}</Link><Heart item={p}/></div>):<p>Još nema omiljenih proizvoda.</p>)}
+     {view==='saved'&&<>
+       {warning&&<p role="status">{warning}</p>}
+       {failed ? <><p role="alert">Ne možemo da učitamo omiljene proizvode.</p>
+         <button className="outline" onClick={retry}>Pokušaj ponovo</button></>
+         : saved.some(p=>!('title' in p))&&<p role="status">Učitavamo omiljene proizvode…</p>}
+       {!saved.length&&<p>Još nema omiljenih proizvoda.</p>}
+       {saved.map(p=>'title' in p&&<div className="savedRow" key={p.id}>
+         <Link href={'/noz/'+p.slug} className="row"><Picture photo={p.image}/>{p.title}</Link><Heart item={p}/>
+       </div>)}
+     </>}
      {view==='cart'&&<><CartSummary/><button className="basket-close" onClick={close}>Nastavi kupovinu</button></>}
     </div>}
    </dialog>
  </CartContext.Provider></Store.Provider></MotionConfig>
 }
 
-export function Heart({item}:{item:Item}){
+export function Heart({item}:{item:Favorite}){
  const {saved,save}=useContext(Store)!
  return <button className="round love" aria-label={'Omiljeni, '+item.title} aria-pressed={saved.some(x=>x.id===item.id)} onClick={()=>save(item)}><Icon name="heart"/></button>
 }

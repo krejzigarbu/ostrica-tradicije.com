@@ -2,6 +2,16 @@ import type { Photo } from '../catalog'
 import type { Prices } from './pricing'
 
 export type CartItem = { id: number, quantity: number }
+export const maxProducts = 500
+export const maxQuantity = 9999
+export function validProductId(id:unknown): id is number {
+  return typeof id === 'number' && Number.isSafeInteger(id) && id > 0 && id <= 2147483647
+}
+export function validCartItem(line:unknown): line is CartItem {
+  return !!line && typeof line === 'object' && 'id' in line && validProductId(line.id) &&
+    'quantity' in line && typeof line.quantity === 'number' && Number.isSafeInteger(line.quantity) &&
+    line.quantity > 0 && line.quantity <= maxQuantity
+}
 export type QuotedLine = CartItem & Prices & {
   title: string, sku: string, slug: string, image: Photo, available: boolean
 }

@@ -3,21 +3,12 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Icon, Picture, price, ProductPrice } from './common'
-import { freeAbove, type CartItem, type Quote } from '@/commerce/model'
+import { freeAbove, maxProducts, maxQuantity, validProductId, type Quote } from '@/commerce/model'
+import { basketKey, emptyBasket as empty, parseBasket, readStored, watchStored, writeStored, type Basket } from '@/commerce/storage'
 
-type Basket = {items:CartItem[],key:string}
 export type Receipt = {reference:string,total:number}
-const storageKey = 'ot-basket-v1'
-const empty:Basket = {items:[],key:''}
+const storageWarning = 'Pregledač ne dozvoljava čuvanje korpe posle osvežavanja.'
 
-function readBasket(): Basket {
-  try {
-    const data = JSON.parse(localStorage.getItem(storageKey) || 'null')
-    if (typeof data?.key === 'string' && Array.isArray(data.items) &&
-        data.items.every((l:CartItem)=>Number.isInteger(l.id) && Number.isInteger(l.quantity) && l.quantity>0)) return data
-  } catch { /* Storage may be disabled. */ }
-  return empty
-}
 async function send(data:object):Promise<{quote?:Quote,receipt?:Receipt,changed?:boolean}> {
   const response = await fetch('/api/checkout',{
     method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),
@@ -52,33 +43,37 @@ export function useBasket() {
       if (revision.current === serial) display(result.quote)
     } catch {
       if (revision.current === serial) {
+        display(undefined)
         report('Ne možemo da proverimo korpu. Pokušaj ponovo.')
         allowRetry(true)
       }
     } finally {if (revision.current === serial) wait(false)}
   },[])
-  useEffect(()=>{
-    const restore = () => {if (!posting.current) void load(readBasket())}
-    const sync = (e:StorageEvent) => {if(e.key === storageKey) restore()}
-    queueMicrotask(restore)
-    window.addEventListener('storage',sync)
-    return () => window.removeEventListener('storage',sync)
-  },[load])
+  useEffect(()=>watchStored(basketKey,()=>{
+    if (posting.current) return
+    const restored = readStored(basketKey, parseBasket)
+    warn(restored ? '' : storageWarning)
+    void load(restored ?? current.current)
+  }),[load])
+
+  function update(next:Basket) {
+    warn(writeStored(basketKey, next) ? '' : storageWarning)
+    void load(next)
+  }
 
   function change(id:number,quantity:number) {
-    if (posting.current) return
+    if (posting.current || !validProductId(id) || !Number.isSafeInteger(quantity) || quantity < 0) return
     const lines = current.current.items
     const items = lines.filter(x=>x.id !== id)
     if (quantity>0) {
       const i = lines.findIndex(x=>x.id===id)
-      items.splice(i<0 ? items.length : i,0,{id,quantity:Math.min(quantity,9999)})
+      if (items.length >= maxProducts) {
+        warn('U korpi može biti najviše '+maxProducts+' različitih proizvoda.')
+        return
+      }
+      items.splice(i<0 ? items.length : i,0,{id,quantity:Math.min(quantity,maxQuantity)})
     }
-    const next = {items,key:crypto.randomUUID()}
-    try {
-      if (items.length) localStorage.setItem(storageKey,JSON.stringify(next))
-      else localStorage.removeItem(storageKey)
-    } catch {warn('Pregledač ne dozvoljava čuvanje korpe posle osvežavanja.')}
-    void load(next)
+    update(items.length ? {items,key:crypto.randomUUID()} : empty)
   }
   function add(id:number,n:number) {
     change(id,(current.current.items.find(x=>x.id===id)?.quantity || 0)+n)
@@ -90,9 +85,9 @@ export function useBasket() {
     lock(true)
     report('')
     try {
-      const res = await send({...basket,action:'order',version:quote.version,customer:Object.fromEntries(customer)})
+      const res = await send({items:basket.items,key:basket.key,action:'order',version:quote.version,customer:Object.fromEntries(customer)})
       if (res.receipt) {
-        try { if (readBasket().key === basket.key) localStorage.removeItem(storageKey) } catch {}
+        if (!writeStored(basketKey, empty, JSON.stringify(basket))) warn(storageWarning)
         await load(empty)
         return res.receipt
       }
@@ -102,7 +97,7 @@ export function useBasket() {
       report(e instanceof Error && !(e instanceof TypeError) ? e.message : 'Prekid veze. Pokušaj ponovo sa istim podacima.')
     } finally {posting.current=false;lock(false)}
   }
-  return {quote,change,add,submit,error,warning,blocked,pending,sending,retry,
+  return {quote,change,add,submit,error,warning,blocked,pending,sending,retry,clear:()=>update(empty),
     refresh:()=>void load(current.current),count:basket.items.reduce((sum,l)=>sum+l.quantity,0)}
 }
 
@@ -110,7 +105,7 @@ export const CartContext = createContext<ReturnType<typeof useBasket> | null>(nu
 export const useCart = () => useContext(CartContext)!
 
 export function CartSummary({checkout=false}:{checkout?:boolean}) {
-  const {quote,pending,sending,change,blocked,error,warning,retry,refresh} = useCart()
+  const {quote,pending,sending,change,blocked,error,warning,retry,refresh,clear} = useCart()
   const unavailable = quote?.lines.some(l=>!l.available)
   return <div className="basket" aria-busy={pending}>
     {warning && <p role="status">{warning}</p>}
@@ -125,7 +120,7 @@ export function CartSummary({checkout=false}:{checkout?:boolean}) {
               <button type="button" disabled={pending || sending || line.quantity===1} aria-label={'Smanji količinu za '+line.title}
                 onClick={()=>change(line.id,line.quantity-1)}><Icon name="minus"/></button>
               <output>{line.quantity}</output>
-              <button type="button" disabled={pending || sending || line.quantity>=9999} aria-label={'Povećaj količinu za '+line.title}
+              <button type="button" disabled={pending || sending || line.quantity>=maxQuantity} aria-label={'Povećaj količinu za '+line.title}
                 onClick={()=>change(line.id,line.quantity+1)}><Icon name="plus"/></button>
             </div> : <span className="cart-unavailable">Nedostupno</span>}
           </div>
@@ -147,7 +142,7 @@ export function CartSummary({checkout=false}:{checkout?:boolean}) {
     </>}
     {error && <p role="alert">{error}</p>}
     {retry && <div className="cart-retry"><button type="button" className="outline" onClick={refresh}>Pokušaj ponovo</button>
-      <button type="button" onClick={()=>{try {localStorage.removeItem(storageKey)} catch {} window.location.reload()}}>Isprazni korpu</button></div>}
+      <button type="button" onClick={clear}>Isprazni korpu</button></div>}
     {!checkout && <>
       {quote && !blocked && <Link className="cta" href="/porucivanje">Nastavi na poručivanje <Icon name="arrow"/></Link>}
       {!quote && !pending && !retry && <div className="cart-empty"><Icon name="cart"/><p>Korpa je prazna.</p>

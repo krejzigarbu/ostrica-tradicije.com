@@ -39,6 +39,13 @@ function model(p:Product){
 }
 export type Item = ReturnType<typeof model>
 export type Photo = ReturnType<typeof image>
+export type Favorite = Pick<Item,'id'|'title'|'slug'|'image'>
+export async function favoriteProducts(ids:number[]):Promise<Favorite[]> {
+  const db = await client()
+  const {docs} = await db.find({...publicQuery,collection:'products',pagination:false,
+    where:{and:[visible,{id:{in:ids}}]},select:{title:true,slug:true,image:true}})
+  return docs.map(({id,title,slug,image:media})=>({id,title,slug,image:image(media)}))
+}
 export const products = cache(async()=>{
   const db=await client()
   const result=await db.find({...publicQuery,collection:'products',where:visible,limit:24,sort:'-updatedAt'})

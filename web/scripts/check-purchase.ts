@@ -5,6 +5,7 @@ import { chromium, type Browser, type Locator } from 'playwright-core'
 import type { Payload } from 'payload'
 import { localPayload } from './local'
 import { delivery } from '../src/commerce/checkout'
+import { basketKey, favoritesKey } from '../src/commerce/storage'
 import type { Preview, QuotedLine } from '../src/commerce/model'
 
 const baseURL = process.argv.includes('--preview') ? 'http://127.0.0.1:3101' : 'http://127.0.0.1:3100'
@@ -90,6 +91,9 @@ async function purchase(db:Payload, browser:Browser, mobile:boolean) {
     }
     await page.waitForURL('**/noz/'+slug)
     assert.equal(await page.locator('.model-price strong').textContent(),money(unit))
+    await click(page.locator('.model-buy .love'))
+    const favorites = await page.evaluate(key=>localStorage.getItem(key),favoritesKey)
+    assert(favorites)
     await click(page.locator('.model-buy [aria-label="Povećaj količinu"]'))
     assert.equal(await page.locator('.model-total strong').textContent(),money(2*unit))
     await click(page.locator('.model-buy .cta'))
@@ -110,10 +114,13 @@ async function purchase(db:Payload, browser:Browser, mobile:boolean) {
       await cart.locator('.cart-empty').waitFor()
       await click(cart.locator('.basket-close'))
       await click(header.locator('.brand'))
+      await page.locator('#ponuda').waitFor()
+      if (await page.locator('#ponuda .more').isVisible()) await click(page.locator('#ponuda .more'))
       await click(page.locator('#ponuda article').filter({has:page.locator('a[href="/noz/tara"]')}).locator('.quick'))
       await amounts(cart,5900,delivery(5900).shipping)
       await click(cart.locator('.basket-close'))
-      await click(page.locator('.showcase a[href="/noz/crni-greben"]'))
+      await click(header.getByRole('button',{name:'Omiljeni',exact:true}))
+      await click(page.locator('.savedRow a[href="/noz/crni-greben"]'))
       await click(page.locator('.model-buy .cta'))
       await amounts(cart,unit+5900,0)
       assert.equal(await cart.locator('.cart-line').count(),2)
@@ -182,6 +189,8 @@ async function purchase(db:Payload, browser:Browser, mobile:boolean) {
     assert((await panel.locator('strong').innerText()).includes(money(total)))
     if (mobile) assert.equal(order.reference,lostReceipt)
     assert.equal(await header.locator('.header-cart b').textContent(),'0')
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),basketKey),null)
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),favoritesKey),favorites)
     await click(panel.locator('a[href="/proizvodi"]'))
     await page.waitForURL('**/proizvodi')
     await openCart()

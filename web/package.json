@@ -23,6 +23,7 @@
     "preview:mail": "tsx scripts/preview-mail.ts",
     "mail:run": "tsx scripts/send-mail.ts",
     "test:purchase": "tsx scripts/check-purchase.ts",
+    "test:storage": "tsx scripts/check-storage.ts",
     "test:guides": "tsx scripts/check-guides.ts",
     "db:start": "node scripts/postgres.mjs start",
     "db:stop": "node scripts/postgres.mjs stop",

@@ -2,17 +2,16 @@ import { createHash, randomUUID } from 'node:crypto'
 import type { Payload } from 'payload'
 import type { CartItem, Customer, Quote } from './model'
 import { orderEmails } from './order-email'
-import { freeAbove, validPhone } from './model'
+import { freeAbove, maxProducts, validCartItem, validPhone } from './model'
 import { prices } from './pricing'
 
 export class InputError extends Error {}
 const hash = (value:unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 export function cartItems(value:unknown): CartItem[] {
-  if (!Array.isArray(value) || !value.length || value.length > 500) throw new InputError('Proveri sadržaj korpe.')
+  if (!Array.isArray(value) || !value.length || value.length > maxProducts) throw new InputError('Proveri sadržaj korpe.')
   const ids = new Set<number>()
   return value.map(line => {
-    if (!Number.isSafeInteger(line?.id) || line.id < 1 || line.id > 2147483647 || ids.has(line.id) ||
-        !Number.isSafeInteger(line.quantity) || line.quantity < 1 || line.quantity > 9999) {
+    if (!validCartItem(line) || ids.has(line.id)) {
       throw new InputError('Proveri proizvode i količine u korpi.')
     }
     ids.add(line.id)
