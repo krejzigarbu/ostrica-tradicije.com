@@ -113,10 +113,7 @@ export function Gallery({items}:{items:Item[]}){
 export function Cards({items,catalog=false}:{items:Item[],catalog?:boolean}){
  if(!items.length)return <p>Nema proizvoda za ovaj izbor.</p>
  return <div className="cards">{items.map(p=><article key={p.id}>
-   <Link className="product" href={'/noz/'+p.slug}><div className="cover">
-     {catalog && <span className="catalog-ambient" aria-hidden="true"><Picture photo={p.image}/></span>}
-     <Picture photo={p.image}/>
-   </div>
+   <Link className="product" href={'/noz/'+p.slug}><div className="cover"><Picture photo={p.image}/></div>
    <small>{p.categories[0]?.title}</small><h3>{p.title}</h3>
    {catalog && <div className="catalog-summary"><p>{p.description}</p>Šifra {p.sku}</div>}
    <strong><ProductPrice item={p}/></strong>
