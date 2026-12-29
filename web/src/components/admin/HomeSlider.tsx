@@ -10,6 +10,15 @@ import './slider.css'
 
 const positions = ['Prvi nož','Drugi nož','Treći nož']
 
+function PhotoFormat({photo}:{photo:Choice['photo']}) {
+  if (!photo?.width || !photo.height) return null
+  // Zaokruživanje na ceo piksel, npr. 1024 × 683, ne menja format fotografije.
+  const mismatch = Math.abs(photo.width / photo.height - 1.5) > 0.01
+  return <small className={mismatch ? 'ot-format-warning' : undefined}>
+    {photo.width} × {photo.height} px{mismatch && ' · Za slajder izaberi format 3:2'}
+  </small>
+}
+
 function Picker({choices, selected, index, choose, close}:{
   choices:Choice[], selected:number[], index:number, choose:(id:number)=>void, close:()=>void
 }) {
@@ -28,7 +37,7 @@ function Picker({choices, selected, index, choose, close}:{
         const place = selected.indexOf(p.id)
         return <button key={p.id} disabled={place>=0} onClick={()=>choose(p.id)}>
           <span><Picture photo={p.photo}/></span>
-          <strong>{p.title}<small>{p.sku}{p.available===false && ' · Nedostupno'}</small></strong>
+          <strong>{p.title}<small>{p.sku}{p.available===false && ' · Nedostupno'}</small><PhotoFormat photo={p.photo}/></strong>
           {place>=0 ? <b>{place+1}. mesto</b> : <Glyph name="plus"/>}
         </button>
       })}
@@ -77,6 +86,9 @@ export function HomeSlider({choices,received}:{choices:Choice[],received:number}
     <section className="ot-slider">
       <h2>Izdvojeni noževi</h2>
       <p>Prvi nož se prikazuje pri otvaranju stranice. Prevuci kartice ili koristi strelice za promenu redosleda.</p>
+      <p>Slajder koristi glavnu fotografiju proizvoda. Postavi vodoravnu sliku u formatu 3:2 (npr. 1800 × 1200 px).
+        Nož neka bude u sredini, sa slobodnim prostorom gore levo za naziv i pri dnu za cenu i dugme.
+        Na telefonu se bočne ivice slike isecaju.</p>
       <div className="ot-slots">
         {positions.map((label,i)=>{
           const item = choices.find(p=>p.id===selected[i])
@@ -90,7 +102,7 @@ export function HomeSlider({choices,received}:{choices:Choice[],received:number}
             {item ? <>
               <button className="ot-preview" disabled={busy} onClick={()=>open(i)} aria-label={'Zameni '+item.title}>
                 <span><Picture photo={item.photo}/></span>
-                <strong>{item.title}<small>{item.sku}{item.available===false && ' · Nedostupno'}</small></strong>
+                <strong>{item.title}<small>{item.sku}{item.available===false && ' · Nedostupno'}</small><PhotoFormat photo={item.photo}/></strong>
               </button>
               <div className="ot-slot-tools">
                 <button onClick={()=>open(i)} disabled={busy}>Zameni</button>

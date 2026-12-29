@@ -15,6 +15,7 @@
 .ot-preview strong {padding:14px 16px;font-size:17px;display:block}
 .ot-slider strong,.ot-picker strong {overflow-wrap:anywhere}
 .ot-slider small,.ot-picker small {display:block;font:550 12px/1.6 Manrope,sans-serif;color:var(--sub);margin-top:3px}
+.ot-slider .ot-format-warning,.ot-picker .ot-format-warning {color:#ff996f}
 .ot-slot-tools {margin:0 12px;border-top:1px solid var(--line);padding:5px 0;gap:2px}
 .ot-slot-tools button {width:40px;height:42px}
 .ot-slot-tools button:first-child {color:#ff8b61;margin-right:auto;width:auto}

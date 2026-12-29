@@ -2,7 +2,7 @@
 import { createContext, useContext, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { motion, MotionConfig } from 'motion/react'
+import { MotionConfig } from 'motion/react'
 import type { Favorite, Item } from '@/catalog'
 import { Icon, Picture, ProductPrice } from './common'
 import { CartContext, CartSummary, useBasket } from './Cart'
@@ -78,30 +78,33 @@ export function Gallery({items}:{items:Item[]}){
  if(!items.length)return null
  const i=active%items.length,p=items[i]
  const move=(d:number)=>set((i+d+items.length)%items.length)
- const [first,...rest]=p.title.split(' ')
+ const title=p.title.trim()
+ const parts=title.match(/^(Extrema Ratio|\S+)\s+(.+)$/i)
+ const model=parts?.[2] ?? title
+ const compact=model.length>15 || (parts?.[1].length ?? 0)>14
  return <section className="showcase" aria-label="Izdvojeni modeli" tabIndex={0}
   onTouchStart={e=>{const t=e.touches[0];start.current={x:t.clientX,y:t.clientY}}}
   onTouchEnd={e=>{const t=e.changedTouches[0],s=start.current;if(s&&Math.abs(t.clientX-s.x)>55&&Math.abs(t.clientY-s.y)<45)move(t.clientX<s.x?1:-1);start.current=null}}
   onKeyDown={e=>{if(!zoom.current?.open && ['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)}}>
-   <div id="stage" aria-live="polite"><div className="scene live" key={p.id}>
-    <div className={'visual shot'+i}>
-     <motion.div className="art" initial={false} whileHover={{scale:1.035}} transition={{duration:.8}}>
-      <Picture photo={p.image} className="mainPhoto" priority/>
-      <div className="embers">{Array.from({length:12},(_,n)=><i key={n} style={{left:(n*31%97)+'%',bottom:(n%4*14+4)+'%',animationDelay:n*.13+'s'}}/>)}</div>
-     </motion.div>
-     <button className="loupe" aria-label="Uvećaj" onClick={()=>zoom.current?.showModal()}><Icon name="zoom"/></button>
+   <div className="heroSlide" aria-live="polite" aria-atomic="true">
+    <div className="heroPhoto" key={p.id}>
+     <Picture photo={p.image} className="mainPhoto" priority/>
     </div>
-    <div className={'pitch'+(p.title.length>14?' long':'')}>
-     <div className="kicker"><b className="mark"/>Izdvojeni model</div>
-     <h1><span><b>{first}</b></span>{rest.length>0&&<> <span><b>{rest.join(' ')}</b></span></>}</h1>
+    <button className="round loupe" aria-label="Uvećaj" onClick={()=>zoom.current?.showModal()}><Icon name="zoom"/></button>
+    <div className="kicker"><b className="mark"/>Izdvojeni model
+     {items.length>1&&<span className="heroCount">0{i+1} <span>/ 0{items.length}</span></span>}
+    </div>
+    <h1 key={title} className={compact?'compact':undefined}>
+     {parts&&<><span><b>{parts[1]}</b></span>{' '}</>}<span><b>{model}</b></span>
+    </h1>
+    <div className="heroBuy">
      <div className="price"><ProductPrice item={p}/></div>
      <div className="actions"><Link className="cta" href={'/noz/'+p.slug}>Pogledaj model <Icon name="arrow"/></Link><Heart item={p}/></div>
     </div>
-   </div></div>
+   </div>
    {items.length>1&&<div className="heroBase"><div className="slider">
     <button className="round" aria-label="Prethodni model" onClick={()=>move(-1)}><Icon name="back"/></button>
     <button className="round" aria-label="Sledeći model" onClick={()=>move(1)}><Icon name="arrow"/></button>
-    <div className="progress"><strong>0{i+1}</strong><span><i style={{width:100/items.length+'%',transform:'translateX('+i*100+'%)'}}/></span>0{items.length}</div>
    </div><div className="thumbs">{items.map((x,j)=><button key={x.id} aria-label={x.title} aria-pressed={j===i}
      onPointerEnter={event=>{if(event.pointerType==='mouse')set(j)}} onClick={()=>set(j)}><Picture photo={x.image}/></button>)}</div></div>}
    <dialog id="zoom" ref={zoom} aria-label={p.title} onClick={()=>zoom.current?.close()}><button className="round" aria-label="Zatvori"><Icon name="close"/></button><Picture photo={p.image}/></dialog>

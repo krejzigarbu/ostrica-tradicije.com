@@ -1,12 +1,11 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "./steel.css";
+@import "./gallery.css";
 .demo-notice{background:#202328;color:#fff;text-align:center;padding:8px 16px;font:600 13px/1.5 Manrope,sans-serif}
 .notice:focus-visible{outline:2px solid #101113;outline-offset:-4px}
 .notice svg:last-child{width:1.15em;transition:transform .3s var(--ease)}
 .notice:hover svg:last-child{transform:translateX(3px)}
-.pitch.long h1{font-size:clamp(38px,4.3vw,86px);max-width:36vw;overflow-wrap:anywhere}
-.pitch.long h1 span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .inner{padding:clamp(32px,5vw,90px) var(--pad);min-height:62vh}
 .inner h1{font-size:clamp(40px,5.3vw,92px);line-height:1.1;display:block;overflow-wrap:anywhere}
 .inner p{max-width:64ch;white-space:pre-line;color:#d6d7d8;margin:24px 0;line-height:1.8}
@@ -15,12 +14,3 @@
 .inner .feature{max-height:68vh;height:auto;object-fit:contain;background:#09090a}
 .inner .pageLink{display:inline-block;padding:10px 17px;border:1px solid var(--line)}
 .inner .pageLink[aria-current]{border-color:var(--hot)}
-@media(max-width:720px){
-  .pitch.long h1{display:block;max-width:86vw;font-size:28px}
-  .pitch.long h1 span{white-space:normal}
-  .pitch.long{bottom:78px}
-  .pitch.long .actions{margin-top:10px}
-}
-@media(prefers-reduced-motion:no-preference){
-  .live .mainPhoto{animation:arrive 1.2s var(--ease) both,swipe .84s var(--ease) both}
-}

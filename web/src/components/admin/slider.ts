@@ -12,7 +12,9 @@ export async function sliderChoices(db:Payload) {
     select:{title:true,sku:true,image:true,featureRank:true,available:true}})
   return docs.map(({id,title,sku,image,featureRank,available}) => ({
     id,title,sku,featureRank,available,
-    photo:typeof image === 'object' && image ? {id:image.id,url:image.url,alt:image.alt} : undefined,
+    photo:typeof image === 'object' && image
+      ? {id:image.id,url:image.url,alt:image.alt,width:image.width,height:image.height}
+      : undefined,
   }))
 }
 export type Choice = Awaited<ReturnType<typeof sliderChoices>>[number]
