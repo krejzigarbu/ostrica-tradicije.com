@@ -8,17 +8,18 @@ import { ProductPrice } from '../common'
 import { Logo } from '../Brand'
 import { Editor, type Edit } from './Editor'
 import { Glyph, Picture, Status } from './Parts'
+import { Visibility } from './Visibility'
 import { Bulk } from './Bulk'
 import { QuickControls, useProductActions } from './ProductActions'
 import { idOf, idsOf, normalize, published, toggle, type Photo, type Shelf } from './data'
 
 type Flags = Pick<Product,'id'|'available'|'hiddenFromStore'>
-type Props = { categoryView: boolean, categories: Category[], products: Product[], publishedProducts:Flags[], photos: Photo[], initialCategory: number, received:number }
+type Props = { categoryView: boolean, seoView:boolean, indexing:boolean, categories: Category[], products: Product[], publishedProducts:Flags[], photos: Photo[], initialCategory: number, received:number }
 const size = 20
 const routes = '/admin/collections/'
 const replace = <T extends {id: number},>(items: T[], item: T) => [item, ...items.filter(x => x.id !== item.id)]
 
-export function Shell({ categoryView, orderView, homeView, received, children }: { categoryView?: boolean, orderView?: boolean, homeView?: boolean, received?:number, children: ReactNode }) {
+export function Shell({ categoryView, orderView, homeView, seoView, received, children }: { categoryView?: boolean, orderView?: boolean, homeView?: boolean, seoView?:boolean, received?:number, children: ReactNode }) {
   const [open, setOpen] = useState(false)
   return <div className="ot-panel" onKeyDown={e => { if (e.key === 'Escape') setOpen(false) }}>
     {open && <button className="ot-shade" onClick={() => setOpen(false)} aria-label="Zatvori meni" />}
@@ -26,12 +27,13 @@ export function Shell({ categoryView, orderView, homeView, received, children }:
       <Link prefetch={false} className="ot-brand" href="/admin"><Logo/></Link>
       <nav>
         <small>Prodavnica</small>
-        <Link prefetch={false} aria-current={!categoryView && !orderView && !homeView ? 'page' : undefined} href={routes + 'products'}><Glyph name="box"/>Proizvodi</Link>
+        <Link prefetch={false} aria-current={!categoryView && !orderView && !homeView && !seoView ? 'page' : undefined} href={routes + 'products'}><Glyph name="box"/>Proizvodi</Link>
         <Link prefetch={false} aria-current={categoryView ? 'page' : undefined} href={routes + 'categories'}><Glyph name="grid"/>Kategorije</Link>
         <Link prefetch={false} aria-current={orderView ? 'page' : undefined} href={routes + 'orders'}><Glyph name="bag"/>Porudžbine
           {!!received && <b className="ot-inbox" title="Čekaju potvrdu">{received}</b>}
         </Link>
         <small>Sadržaj</small>
+        <Link prefetch={false} aria-current={seoView ? 'page' : undefined} href="/admin/seo"><Glyph name="search"/>SEO i vidljivost</Link>
         <Link prefetch={false} aria-current={homeView ? 'page' : undefined} href="/admin/naslovna"><Glyph name="home"/>Naslovna strana</Link>
         <Link prefetch={false} href={routes + 'media'}><Glyph name="photo"/>Fotografije</Link>
         <Link prefetch={false} href={routes + 'posts'}><Glyph name="text"/>Blog</Link>
@@ -49,7 +51,7 @@ export function Shell({ categoryView, orderView, homeView, received, children }:
     <main>
       <div className="ot-bar">
         <button aria-label="Otvori meni" aria-expanded={open} onClick={() => setOpen(true)}><Glyph name="menu"/></button>
-        <span>{homeView ? 'Sadržaj' : 'Prodavnica'}</span><Glyph name="next"/>{homeView ? 'Naslovna strana' : orderView ? 'Porudžbine' : categoryView ? 'Kategorije' : 'Proizvodi'}
+        <span>{homeView || seoView ? 'Sadržaj' : 'Prodavnica'}</span><Glyph name="next"/>{seoView ? 'SEO i vidljivost' : homeView ? 'Naslovna strana' : orderView ? 'Porudžbine' : categoryView ? 'Kategorije' : 'Proizvodi'}
         <a href="/" target="_blank" rel="noopener">Pogledaj sajt <Glyph name="external"/></a>
       </div>
       <div className="ot-body">{children}</div>
@@ -120,7 +122,9 @@ export function Catalog(props: Props) {
     setProducts(items => replace(items, p))
     if (published(p)) setLive(items=>new Map(items).set(p.id,{id:p.id,available:p.available,hiddenFromStore:p.hiddenFromStore}))
   }
-  return <Shell categoryView={categoryView} received={props.received}>
+  return <Shell categoryView={categoryView} seoView={props.seoView} received={props.received}>
+    {props.seoView ? <Visibility products={products} shelf={shelf} live={live} indexing={props.indexing}
+      edit={item=>edit({item,seo:true})}/> : <>
     <div className="ot-title"><h1>{categoryView ? 'Kategorije' : 'Proizvodi'}</h1>
       <button className="primary" disabled={busy} onClick={() => edit({ selected: category ? [category] : [] })}>
         <Glyph name="plus"/>{categoryView ? 'Dodaj kategoriju' : 'Dodaj proizvod'}</button>
@@ -199,6 +203,7 @@ export function Catalog(props: Props) {
       </div>
       {bulk && <Bulk categories={categories} products={products.filter(p => selected.includes(p.id))}
         close={() => organize(false)} update={update} done={msg => { notify(msg); organize(false); reset() }}/>}
+    </>}
     </>}
     {editor && <Editor key={serial} {...editor} product={!categoryView} shelf={shelf} close={() => edit(undefined)}
       done={(doc, next) => {

@@ -5,19 +5,20 @@ import { Cards } from '@/components/Store'
 import { ProductGallery, ProductOrder } from '@/components/ProductDetails'
 import { Icon, price } from '@/components/common'
 import { freeAbove } from '@/commerce/model'
+import { Answers, Breadcrumbs, StructuredData, seller } from '@/components/StructuredData'
+import { snippet } from '@/seo'
+import { absolute, origin } from '@/site'
 import './product.css'
 
 type Props={params:Promise<{slug:string}>}
-const origin = new URL(process.env.SITE_URL || 'http://127.0.0.1:3100')
 
 export async function generateMetadata({params}:Props){
   const p = await product((await params).slug)
   if (!p) notFound()
-  const title = p.seoTitle || p.title
-  const description = p.seoDescription || p.description
+  const {title,description} = snippet(p)
   const url = new URL('/noz/' + p.slug, origin)
   return {
-    title, description, metadataBase: origin, alternates: {canonical: url},
+    title:{absolute:title}, description, metadataBase: origin, alternates: {canonical: url},
     openGraph: {title, description, url, images: p.image ? [{url: p.image.src, alt: p.image.alt}] : []},
   }
 }
@@ -26,7 +27,16 @@ export default async function Product({params}:Props){
   if (!p) notFound()
   const related = await relatedProducts(p)
   const [first, ...rest] = p.title.trim().split(/\s+/)
+  const path = '/noz/' + p.slug
   return <>
+    <StructuredData data={{
+      '@type':'Product',name:p.title,sku:p.sku,description:p.description,url:absolute(path),
+      image:[p.image,...p.gallery].flatMap(photo=>photo ? [absolute(photo.src)] : []),
+      offers:{'@type':'Offer',price:p.price,priceCurrency:'RSD',url:absolute(path),seller,
+        availability:'https://schema.org/'+(p.available?'InStock':'OutOfStock')},
+    }}/>
+    <Breadcrumbs items={[[ 'Proizvodi','/proizvodi' ],[p.title,path]]}/>
+    <Answers items={p.questions}/>
     <div className="model-page" key={p.id}>
       <nav className="model-trail" aria-label="Putanja">
         <Link href="/">Početna</Link><Icon name="chevron"/>
@@ -50,6 +60,10 @@ export default async function Product({params}:Props){
           <p className="model-description">{p.description}</p>
           <ProductOrder item={p}/>
           <div className="model-facts">
+            {p.questions.map(({question,answer,id})=><details key={id} className="model-question">
+              <summary>{question}<Icon name="plus"/></summary>
+              <p>{answer}</p>
+            </details>)}
             <details>
               <summary><Icon name="truck"/>Dostava<Icon name="plus"/></summary>
               <p>Pakete šaljemo kurirskom službom na adresu u Srbiji. Dostava je besplatna za porudžbine preko {price(freeAbove)}. <Link href="/dostava-i-placanje" className="underline">Dostava i plaćanje</Link></p>

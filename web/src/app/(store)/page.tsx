@@ -1,11 +1,24 @@
 import Link from 'next/link'
-import { articles, categories, products, featured } from '@/catalog'
+import { articles, categories, products, featured, contact } from '@/catalog'
+import { StructuredData, seller } from '@/components/StructuredData'
+import { homeTitle, homeDescription, storeName } from '@/seo'
+import { absolute } from '@/site'
 import { Gallery, Selection } from '@/components/Store'
 import { Icon, Picture } from '@/components/common'
 
+export async function generateMetadata(){
+ const image=(await featured())[0]?.image
+ const title=homeTitle+' | '+storeName
+ return {title:{absolute:title},description:homeDescription,alternates:{canonical:absolute('/')},
+  openGraph:{type:'website',siteName:storeName,title,description:homeDescription,
+   url:absolute('/'),images:image?[{url:image.src,alt:image.alt}]:[]}}
+}
+
 export default async function Home(){
- const [groups,items,slides,posts]=await Promise.all([categories(),products(),featured(),articles()])
+ const [groups,items,slides,posts,{email,instagram}]=await Promise.all([categories(),products(),featured(),articles(),contact()])
  return <>
+  <StructuredData data={{...seller,email,sameAs:['https://www.instagram.com/'+instagram+'/']}}/>
+  <StructuredData data={{'@type':'WebSite',name:storeName,url:absolute('/'),inLanguage:'sr-Latn',publisher:seller}}/>
   {slides.length?<Gallery items={slides}/>:<div className="inner"><h1>Oštrica Tradicije</h1><Link href="/proizvodi" className="link">Svi proizvodi <Icon name="arrow"/></Link></div>}
   <section className="block categories" id="kategorije">
     <div className="sectionHead"><h2>Kategorije</h2><Link href="/proizvodi" className="link">Svi proizvodi <Icon name="arrow"/></Link></div>

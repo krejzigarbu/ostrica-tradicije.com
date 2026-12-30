@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { article, articles } from '@/catalog'
+import { Breadcrumbs, StructuredData, seller } from '@/components/StructuredData'
+import { absolute } from '@/site'
+import { snippet } from '@/seo'
 import { Icon, Picture, ProductPrice } from '@/components/common'
 import { Add, Cards, Heart } from '@/components/Store'
 import { GuideCards, guideUrl, origin } from '../Guides'
@@ -11,10 +14,9 @@ type Props={params:Promise<{slug:string}>}
 export async function generateMetadata({params}:Props) {
   const p=await article((await params).slug)
   if (!p) notFound()
-  const title=p.seoTitle || p.title
-  const description=p.seoDescription || p.summary || p.body.slice(0,150)
+  const {title,description}=snippet({...p,description:p.summary?.trim() || p.body})
   const url=new URL('/blog/'+p.slug,origin)
-  return {title,description,metadataBase:origin,alternates:{canonical:url},
+  return {title:{absolute:title},description,metadataBase:origin,alternates:{canonical:url},
     openGraph:{type:'article',title,description,url,images:p.image?[{url:p.image.src,alt:p.image.alt}]:[]}}
 }
 
@@ -31,6 +33,10 @@ export default async function Post({params}:Props) {
   const hasProducts=p.relatedProducts.length>0
   const hasIndex=p.sections.length>0 || hasProducts
   return <>
+    <StructuredData data={{'@type':'BlogPosting',headline:p.title,mainEntityOfPage:absolute('/blog/'+p.slug),
+      image:p.image ? absolute(p.image.src) : undefined,inLanguage:'sr-Latn',publisher:seller,
+      dateModified:p.updatedAt,description:p.summary || undefined}}/>
+    <Breadcrumbs items={[['Blog','/blog'],[p.title,'/blog/'+p.slug]]}/>
     <Reading key={p.id}>
       <div className="reading-lead">
         <div className="reading-image"><Picture photo={p.image} priority/></div>

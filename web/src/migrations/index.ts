@@ -11,6 +11,7 @@ import * as migration_20261227_110717_vercel_media from './20261227_110717_verce
 import * as migration_20261227_121722_product_visibility from './20261227_121722_product_visibility';
 import * as migration_20261228_224725_product_sale_price from './20261228_224725_product_sale_price';
 import * as migration_20261228_235322_browser_privacy from './20261228_235322_browser_privacy';
+import * as migration_20261229_214342_product_questions from './20261229_214342_product_questions';
 
 export const migrations = [
   {
@@ -76,6 +77,11 @@ export const migrations = [
   {
     up: migration_20261228_235322_browser_privacy.up,
     down: migration_20261228_235322_browser_privacy.down,
-    name: '20261228_235322_browser_privacy'
+    name: '20261228_235322_browser_privacy',
+  },
+  {
+    up: migration_20261229_214342_product_questions.up,
+    down: migration_20261229_214342_product_questions.down,
+    name: '20261229_214342_product_questions'
   },
 ];

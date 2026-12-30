@@ -5,6 +5,9 @@ import { catalogURL, parseOptions, type Query } from '@/catalog-options'
 import { Cards } from './Store'
 import { Icon, Picture } from './common'
 import { CatalogControls } from './CatalogControls'
+import { catalogDescription, snippet } from '@/seo'
+import { origin, indexingEnabled } from '@/site'
+import { Breadcrumbs } from './StructuredData'
 import './catalog.css'
 
 async function selection(searchParams: Query, slug: string) {
@@ -17,12 +20,14 @@ async function selection(searchParams: Query, slug: string) {
 
 export async function listingMetadata(searchParams: Query, slug = '') {
   const {options,group} = await selection(searchParams, slug)
-  const url = new URL(catalogURL(slug, options, {page:options.page, list:false}),
-    process.env.SITE_URL || 'http://127.0.0.1:3100')
-  const title = (group?.seoTitle || group?.title || 'Svi proizvodi') +
-    (options.page > 1 ? ' · Strana ' + options.page : '')
-  const description = group?.seoDescription || group?.description || 'Pregledaj ponudu Oštrice Tradicije po kategoriji, ceni i dostupnosti.'
-  return {title, description, alternates:{canonical:url}, openGraph:{title,description,url}}
+  const url = new URL(catalogURL(slug, options, {page:options.page, list:false}),origin)
+  const filtered = options.q || options.min || options.max !== undefined || options.available || options.order !== 'izdvojeno'
+  const text = snippet(group || {title:'Svi proizvodi'})
+  const title = text.title + (options.page > 1 ? ' · Strana ' + options.page : '')
+  const description = text.description || catalogDescription
+  return {title:{absolute:title}, description, alternates:{canonical:url},
+    ...(filtered && {robots:{index:false,follow:await indexingEnabled()}}),
+    openGraph:{title,description,url,images:group?.image?[{url:group.image.src,alt:group.image.alt}]:[]}}
 }
 
 export async function Listing({slug = '', searchParams}: {slug?:string, searchParams:Query}) {
@@ -41,6 +46,7 @@ export async function Listing({slug = '', searchParams}: {slug?:string, searchPa
   const last = words.pop()
   const url = (n: number) => catalogURL(slug,options,{page:n}) + '#rezultati'
   return <div className="catalog">
+    <Breadcrumbs items={group ? [['Proizvodi','/proizvodi'],[title,'/kategorije/'+slug]] : [[title,'/proizvodi']]}/>
     <div className="catalog-hero" key={slug}>
       <div className="catalog-photo"><Picture photo={hero || null} priority/></div>
       <nav className="catalog-trail" aria-label="Putanja">

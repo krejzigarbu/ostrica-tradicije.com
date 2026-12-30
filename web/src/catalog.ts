@@ -60,7 +60,8 @@ export const featured = cache(async()=>{
 export const product = cache(async(slug:string)=>{
   const db=await client()
   const result=await db.find({...publicQuery,collection:'products',limit:1,where:{and:[visible,{slug:{equals:slug}}]}})
-  return result.docs[0]?model(result.docs[0]):null
+  const p = result.docs[0]
+  return p ? {...model(p), questions:(p.questions || []).filter(q => q.question?.trim() && q.answer?.trim())} : null
 })
 export async function relatedProducts(item: Item) {
   const db = await client()

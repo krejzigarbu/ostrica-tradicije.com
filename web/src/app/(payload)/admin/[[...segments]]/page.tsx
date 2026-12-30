@@ -7,6 +7,7 @@ import { Catalog } from '@/components/admin/Catalog'
 import { OrderDesk } from '@/components/admin/OrderDesk'
 import { HomeSlider } from '@/components/admin/HomeSlider'
 import { sliderChoices } from '@/components/admin/slider'
+import { indexingEnabled } from '@/site'
 
 type Args = {
   params: Promise<{ segments: string[] }>
@@ -17,7 +18,7 @@ export const generateMetadata = ({ params, searchParams }: Args) =>
 
 export default async function Page({ params, searchParams }: Args) {
   const path = (await params).segments?.join('/') || ''
-  if (['', 'naslovna', 'collections/products', 'collections/categories', 'collections/orders'].includes(path)) {
+  if (['', 'seo', 'naslovna', 'collections/products', 'collections/categories', 'collections/orders'].includes(path)) {
     const payload = await getPayload({ config })
     const { user } = await payload.auth({ headers: await headers() })
     if (user?.collection === 'users') {
@@ -44,6 +45,7 @@ export default async function Page({ params, searchParams }: Args) {
       ])
       const query = await searchParams
       return <Catalog key={path} categoryView={path === 'collections/categories'}
+        seoView={path === 'seo'} indexing={path === 'seo' && await indexingEnabled()}
         products={products.docs} categories={categories.docs} publishedProducts={published.docs}
         photos={photos.docs.map(({ id, alt, url }) => ({ id, alt, url }))}
         initialCategory={Number(query.category) || 0} received={received.totalDocs} />

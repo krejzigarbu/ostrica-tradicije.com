@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { indexingEnabled, origin } from '@/site'
 import { categories, contact } from '@/catalog'
 import { Frame } from '@/components/Store'
 import './store.css'
@@ -7,9 +8,13 @@ import './header.css'
 import './footer.css'
 
 export const dynamic='force-dynamic'
-export const metadata:Metadata={
-  title:{default:'Oštrica Tradicije',template:'%s | Oštrica Tradicije'},
-  robots:{index:false,follow:false},
+export async function generateMetadata(): Promise<Metadata> {
+  const index = await indexingEnabled()
+  return {
+    metadataBase:origin,
+    title:{default:'Oštrica Tradicije',template:'%s | Oštrica Tradicije'},
+    robots:{index,follow:index},
+  }
 }
 export default async function Layout({children}:{children:React.ReactNode}){
  const [groups, {email,instagram,facebook}]=await Promise.all([categories(), contact()])

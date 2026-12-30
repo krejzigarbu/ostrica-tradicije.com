@@ -5,6 +5,7 @@ import { freeAbove } from '@/commerce/model'
 import { price } from '@/components/common'
 import { Diagram } from '../_policies/Diagram'
 import { Questions } from './Questions'
+import { Answers } from '@/components/StructuredData'
 import '../_policies/policies.css'
 import './faq.css'
 
@@ -28,6 +29,7 @@ export default async function FaqPage() {
     ...item, topic: item.topic.trim(), answer: item.answer.replaceAll('[prag]', price(freeAbove)),
   }))
   return <div className="policy faq">
+    <Answers items={questions}/>
     <Questions items={questions} intro={intro}><Diagram name="faq"/></Questions>
   </div>
 }

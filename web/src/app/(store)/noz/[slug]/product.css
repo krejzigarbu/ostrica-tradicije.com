@@ -134,6 +134,9 @@
 .model-facts summary svg:last-child {margin-left:auto;width:19px;transition:transform .35s var(--ease)}
 .model-facts details[open] svg:last-child {transform:rotate(45deg)}
 .model-facts p {font-size:14px;line-height:1.7;color:#c3c5ca;padding:0 16px 20px 37px}
+.model-facts .model-question {overflow-wrap:anywhere}
+.model-facts .model-question p {padding-left:0;white-space:pre-line}
+.model-facts .model-question svg {flex:none}
 .model-floating {display:none}
 .model-related {background:#0c0d0f;padding-bottom:clamp(42px,5vw,90px)}
 .model-related .product {overflow-wrap:anywhere}

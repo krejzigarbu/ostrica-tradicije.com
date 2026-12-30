@@ -154,6 +154,16 @@ export interface Product {
   image: number | Media;
   gallery?: (number | Media)[] | null;
   description: string;
+  /**
+   * Navedi samo proverene podatke za ovaj model. Odgovori se vide na stranici proizvoda.
+   */
+  questions?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
   available?: boolean | null;
   hiddenFromStore?: boolean | null;
   /**
@@ -444,6 +454,13 @@ export interface ProductsSelect<T extends boolean = true> {
   image?: T;
   gallery?: T;
   description?: T;
+  questions?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
   available?: T;
   hiddenFromStore?: T;
   featureRank?: T;

@@ -1,5 +1,7 @@
 @import '../../components/admin/catalog.css';
 @import '../../components/admin/editor.css';
+@import '../../components/admin/visibility.css';
+
 .ot-mark { font: 400 17px/1.25 system-ui,sans-serif; letter-spacing: .48em; text-transform: uppercase; display: inline-block; text-align: left }
 .ot-mark::before { content: ''; display: block; width: 30px; height: 11px; transform: skew(-20deg); background: repeating-linear-gradient(90deg,#ff5c24 0 5px,transparent 5px 10px); margin-bottom: 12px }
 .ot-icon { display: inline-block; width: 14px; height: 12px; transform: skew(-18deg); background: repeating-linear-gradient(90deg,#ff5c24 0 3px,transparent 3px 5px) }

@@ -2,6 +2,7 @@ import type { Access, CollectionConfig, Field, NumberFieldSingleValidation } fro
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { validateSalePrice } from '../commerce/pricing'
+import { slugify } from '../seo'
 
 const staff: Access = ({ req }) => Boolean(req.user)
 const validateSale: NumberFieldSingleValidation = (value, { siblingData }) =>
@@ -13,10 +14,6 @@ const editorial = {
   versions: { drafts: true, maxPerDoc: 15 },
 }
 
-function slugify(value: string) {
-  return value.toLowerCase().replaceAll('đ','dj').normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
-}
 const title: Field = { name:'title', label:'Naziv', type:'text', required:true }
 const slug: Field = {
   name:'slug', label:'URL oznaka', type:'text', unique:true, required:true,
@@ -78,6 +75,14 @@ export const Products: CollectionConfig = {
     image,
     {name:'gallery',label:'Dodatne fotografije',type:'upload',relationTo:'media',hasMany:true},
     {name:'description',type:'textarea',label:'Opis proizvoda',required:true},
+    {name:'questions',type:'array',label:'Pitanja i odgovori',
+      labels:{singular:'Pitanje',plural:'Pitanja'},
+      admin:{description:'Navedi samo proverene podatke za ovaj model. Odgovori se vide na stranici proizvoda.'},
+      hooks:{beforeDuplicate:[()=>[]]},
+      fields:[
+        {name:'question',type:'text',label:'Pitanje',required:true,maxLength:200},
+        {name:'answer',type:'textarea',label:'Odgovor',required:true,maxLength:1200},
+      ]},
     {name:'available',label:'Može se poručiti',type:'checkbox',defaultValue:true,admin:{position:'sidebar'}},
     {name:'hiddenFromStore',label:'Sakrij sa sajta',type:'checkbox',defaultValue:false,admin:{position:'sidebar'}},
     {name:'featureRank',type:'number',min:1,label:'Redosled na početnoj',admin:{
